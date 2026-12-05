@@ -1,0 +1,3575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>رفيق المعلم PRO | إدارة البرايفيت والمجموعات</title>
+
+  <!-- Mobile Web App / PWA Meta Tags -->
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="رفيق المعلم PRO" />
+  <link id="appFavicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230f172a'/%3E%3Cpath d='M96 48L36 78l60 30 60-30-60-30z' fill='%23f59e0b'/%3E%3Cpath d='M56 96v32c0 12 18 22 40 22s40-10 40-22V96l-40 20-40-20z' fill='%23fbbf24' opacity='0.9'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%230f172a'/%3E%3Cpath d='M96 48L36 78l60 30 60-30-60-30z' fill='%23f59e0b'/%3E%3Cpath d='M56 96v32c0 12 18 22 40 22s40-10 40-22V96l-40 20-40-20z' fill='%23fbbf24' opacity='0.9'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'sans-serif'] },
+          colors: {
+            navy: {
+              50: '#f1f5f9',
+              100: '#e2e8f0',
+              200: '#cbd5e1',
+              700: '#1e293b',
+              800: '#172033',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js & Lucide Icons -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html, body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 12px); }
+    /* منع الزوم التلقائي على الآيفون والموبايل عند الكتابة في الخانات */
+    @media (max-width: 767px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
+    /* إخفاء شريط التثبيت تلقائياً بمجرد فتح التطبيق كأيقونة مثبتة */
+    @media (display-mode: standalone) {
+      #pwaInstallBanner { display: none !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen pb-24 md:pb-10">
+
+  <!-- ==================== TOP HEADER (DESKTOP + MOBILE) ==================== -->
+  <header class="bg-navy-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-2 sm:gap-2.5 cursor-pointer min-w-0" onclick="switchTab('dashboard')">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-sm sm:text-lg font-black tracking-tight leading-tight truncate">رفيق المعلم</h1>
+            <span class="px-1.5 py-0.5 rounded-md bg-amber-500 text-navy-900 text-[9px] sm:text-[10px] font-black shrink-0">PRO</span>
+          </div>
+          <p class="text-[11px] text-slate-300 font-medium hidden lg:block">دراسات اجتماعية • تاريخ وطني • جغرافيا (4 ابتدائي - 2 ثانوي)</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-1 bg-navy-800 p-1 rounded-xl border border-white/10">
+        <button onclick="switchTab('dashboard')" data-nav="dashboard" class="desktop-nav-btn px-3.5 py-2 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>لوحة التحكم</span>
+        </button>
+        <button onclick="switchTab('private')" data-nav="private" class="desktop-nav-btn px-3.5 py-2 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5">
+          <i data-lucide="user" class="w-4 h-4"></i>
+          <span>برايفيت فردي</span>
+          <span id="navPrivCount" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/15">0</span>
+        </button>
+        <button onclick="switchTab('groups')" data-nav="groups" class="desktop-nav-btn px-3.5 py-2 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>مجموعات صغيرة</span>
+          <span id="navGrpCount" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/15">0</span>
+        </button>
+        <button onclick="switchTab('schedule')" data-nav="schedule" class="desktop-nav-btn px-3.5 py-2 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5">
+          <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+          <span>الجدول والتأجيلات</span>
+          <span id="navPostCount" class="px-1.5 py-0.5 rounded-full text-[10px] bg-amber-500 text-navy-900 hidden">0</span>
+        </button>
+      </nav>
+
+      <!-- Header Right Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div id="cloudSyncBadge" class="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/10 text-[11px] font-bold text-slate-200" title="حالة المزامنة السحابية">
+          <span id="cloudSyncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="cloudSyncText" class="hidden lg:inline">جاري الاتصال...</span>
+        </div>
+        <button onclick="openQuickAddMenu()" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-900 font-extrabold text-xs shadow-sm transition flex items-center gap-1">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">إضافة جديد</span>
+          <span class="sm:hidden">إضافة</span>
+        </button>
+        <button onclick="openSettingsModal()" class="p-2 sm:p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-white" title="الإعدادات والتثبيت">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SMART INSTALL SHORTCUT BANNER ==================== -->
+  <div id="pwaInstallBanner" class="hidden bg-gradient-to-l from-amber-50 to-emerald-50 border-b border-emerald-200/80">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-8 h-8 rounded-xl bg-navy-900 text-amber-400 flex items-center justify-center shrink-0 text-sm">📲</span>
+        <div class="min-w-0">
+          <p class="text-xs font-extrabold text-navy-900 truncate">أضف «رفيق المعلم PRO» كاختصار على شاشتك</p>
+          <p class="text-[10px] sm:text-[11px] font-semibold text-slate-600 truncate">افتحه بضغطة واحدة مثل أي تطبيق على الموبايل أو الكمبيوتر</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="triggerInstallApp()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-xs transition">تثبيت الآن</button>
+        <button onclick="dismissInstallBanner()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 text-sm font-bold" title="إخفاء">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-5 space-y-5">
+
+    <!-- ==================== TAB 1: DASHBOARD ==================== -->
+    <section id="tab-dashboard" class="main-tab space-y-5">
+      <!-- Financial KPIs (3 Cards: Collected, Due Now, Ongoing Packages) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-emerald-200/80 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-600">المحصّل فعلياً</span>
+            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p id="kpiCollected" class="text-2xl font-black text-emerald-600">0 ج.م</p>
+          <p class="text-[11px] text-slate-400 font-semibold">إجمالي المبالغ المستلمة</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-200/80 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-600">مستحقات واجبة التحصيل</span>
+            <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+              <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p id="kpiPending" class="text-2xl font-black text-rose-600">0 ج.م</p>
+          <p class="text-[11px] text-slate-400 font-semibold">باقات مكتملة وحصص آجلة</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-amber-200/80 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-slate-600">باقات جارية (لم تكتمل)</span>
+            <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i data-lucide="hourglass" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <p id="kpiOngoing" class="text-2xl font-black text-amber-600">0 ج.م</p>
+          <p id="kpiOngoingSub" class="text-[11px] text-slate-400 font-semibold">0 باقات قيد التنفيذ (دفع بعد الاكتمال)</p>
+        </div>
+      </div>
+
+      <!-- Activity KPIs -->
+      <div class="grid grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold text-slate-500">إجمالي الطلاب</span>
+            <p id="kpiTotalStudents" class="text-lg sm:text-xl font-black text-navy-900">0</p>
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-navy-50 text-navy-700 flex items-center justify-center">
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between">
+          <div>
+            <span class="text-[11px] font-bold text-slate-500">الحصص المنجزة</span>
+            <p id="kpiCompleted" class="text-lg sm:text-xl font-black text-navy-900">0</p>
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200/80 flex items-center justify-between cursor-pointer hover:border-amber-400 transition" onclick="switchTab('schedule')">
+          <div>
+            <span class="text-[11px] font-bold text-slate-500">حصص مؤجلة</span>
+            <p id="kpiPostponed" class="text-lg sm:text-xl font-black text-amber-600">0</p>
+          </div>
+          <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <i data-lucide="clock" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smart Action Alerts -->
+      <div id="dashAlertsSection" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="bell-ring" class="w-5 h-5 text-amber-600"></i>
+            <h2 class="text-sm sm:text-base font-extrabold text-navy-900">تنبيهات ذكية وإجراءات سريعة</h2>
+          </div>
+          <span id="dashAlertsCount" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">0</span>
+        </div>
+        <div id="dashAlertsList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-navy-900 flex items-center gap-2">
+              <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-600"></i>
+              <span>الموقف المالي (المحصّل مقابل المستحقات)</span>
+            </h3>
+          </div>
+          <div class="h-56 relative flex items-center justify-center">
+            <canvas id="financeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-navy-900 flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-navy-700"></i>
+              <span>متوسط درجات الكويزات للطلاب (%)</span>
+            </h3>
+          </div>
+          <div class="h-56 relative">
+            <canvas id="performanceChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Curriculum Progress Overview -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
+            <i data-lucide="book-open-check" class="w-5 h-5 text-navy-700"></i>
+            <span>متابعة تقدم المنهج (الكل)</span>
+          </h3>
+        </div>
+        <div id="dashCurriculumList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PRIVATE 1-ON-1 ==================== -->
+    <section id="tab-private" class="main-tab hidden space-y-4">
+      <!-- List View -->
+      <div id="privateListView" class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="setStageFilter('all')" data-stage="all" class="stage-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0">الكل</button>
+            <button onclick="setStageFilter('ابتدائي')" data-stage="ابتدائي" class="stage-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0">ابتدائي</button>
+            <button onclick="setStageFilter('إعدادي')" data-stage="إعدادي" class="stage-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0">إعدادي</button>
+            <button onclick="setStageFilter('ثانوي')" data-stage="ثانوي" class="stage-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0">ثانوي</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1 sm:w-56">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="privateSearchInput" oninput="state.searchQuery = this.value; renderPrivateList();" placeholder="بحث باسم الطالب..." class="w-full rounded-xl border border-slate-200 bg-white pr-9 pl-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-navy-700" />
+            </div>
+            <button onclick="openStudentModal(false)" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-extrabold shrink-0">+ طالب</button>
+          </div>
+        </div>
+        <div id="privateCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- Private Student Detail View -->
+      <div id="privateDetailView" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button onclick="state.activeStudentId = null; renderAll();" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold flex items-center gap-1">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              <span>الرجوع للطلاب</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="openMonthlyReportForPrivate()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-extrabold flex items-center gap-1">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>تقرير شهري</span>
+              </button>
+              <button onclick="openStudentModal(true)" class="px-3 py-1.5 rounded-xl bg-navy-50 hover:bg-navy-100 text-navy-700 text-xs font-extrabold">✏️ تعديل</button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-3">
+              <div id="stuAvatar" class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 font-black text-xl flex items-center justify-center shrink-0">س</div>
+              <div>
+                <h2 id="stuName" class="text-base sm:text-lg font-black text-navy-900"></h2>
+                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                  <span id="stuGrade" class="px-2 py-0.5 rounded-md bg-navy-50 text-navy-700 text-[11px] font-bold"></span>
+                  <span id="stuSubject" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-bold"></span>
+                  <span id="stuPayModeBadge" class="px-2 py-0.5 rounded-md text-[11px] font-extrabold"></span>
+                </div>
+                <p id="stuSchedule" class="text-[11px] text-slate-500 font-semibold mt-1"></p>
+              </div>
+            </div>
+            <div id="stuHeaderStatus" class="flex items-center gap-2"></div>
+          </div>
+        </div>
+
+        <!-- Student Sub-tabs -->
+        <div class="bg-white p-1.5 rounded-2xl border border-slate-200/80 grid grid-cols-3 gap-1 shadow-xs">
+          <button onclick="state.studentSubTab='log'; renderPrivateDetail();" data-stutab="log" class="stu-subtab py-2.5 rounded-xl text-xs font-extrabold transition">📝 تسجيل حصة</button>
+          <button onclick="state.studentSubTab='curriculum'; renderPrivateDetail();" data-stutab="curriculum" class="stu-subtab py-2.5 rounded-xl text-xs font-extrabold transition">📚 خطة المنهج</button>
+          <button onclick="state.studentSubTab='accounts'; renderPrivateDetail();" data-stutab="accounts" class="stu-subtab py-2.5 rounded-xl text-xs font-extrabold transition">💰 الحسابات والسجل</button>
+        </div>
+
+        <!-- Sub-Tab: Log Session (Completed OR Postponed) -->
+        <div id="stu-panel-log" class="stu-panel bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+          <!-- Status Switcher -->
+          <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+            <button type="button" onclick="setStuLogStatus('completed')" id="stuStatusCompletedBtn" class="py-2.5 rounded-lg text-xs font-extrabold transition">✅ تمت الحصة</button>
+            <button type="button" onclick="setStuLogStatus('postponed')" id="stuStatusPostponedBtn" class="py-2.5 rounded-lg text-xs font-extrabold transition">⏳ تأجيل حصة</button>
+          </div>
+
+          <!-- Completed Fields -->
+          <div id="stuCompletedFields" class="space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-slate-600">الدرس المشروح</label>
+                <button type="button" onclick="toggleStuCustomLesson()" id="stuCustomBtn" class="text-[11px] font-extrabold text-amber-600 underline">أو اكتب درساً مخصصاً</button>
+              </div>
+              <select id="stuLessonSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold"></select>
+              <input type="text" id="stuCustomTopic" placeholder="مثال: مراجعة عامة على الوحدة الأولى..." class="hidden w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer">
+                <input type="checkbox" id="stuAutoMarkLesson" checked class="w-4 h-4 rounded text-emerald-600" />
+                <span>تحديد الدرس كمكتمل تلقائياً في خطة المنهج</span>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الحصة</label>
+                <input type="date" id="stuLogDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">درجة الكويز (اختياري)</label>
+                <input type="number" id="stuQuizScore" placeholder="مثال: 18" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">الدرجة النهائية</label>
+                <input type="number" id="stuQuizMax" value="20" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">مستوى الأداء</label>
+              <div id="stuPerfChips" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1.5">حالة الواجب</label>
+              <div id="stuHwChips" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+            </div>
+
+            <!-- Per-session payment toggle (shown only if paymentMode === 'per_session') -->
+            <div id="stuPerSessionPayBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+              <label class="block text-xs font-extrabold text-amber-900">حالة الدفع لهذه الحصة (<span id="stuPerSessionFeeText"></span> ج.م):</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="stuForm.payStatus='unpaid'; updateStuPayToggleUI();" id="stuPayUnpaidBtn" class="py-2 rounded-lg text-xs font-extrabold border transition">⏳ لم يُدفع بعد (بعد الحصة)</button>
+                <button type="button" onclick="stuForm.payStatus='paid'; updateStuPayToggleUI();" id="stuPayPaidBtn" class="py-2 rounded-lg text-xs font-extrabold border transition">💵 تم التحصيل الآن</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">الواجب المطلوب / ملاحظات لولي الأمر</label>
+              <textarea id="stuLogNotes" rows="2" placeholder="مثال: حل تدريبات الدرس ص 24..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold"></textarea>
+            </div>
+          </div>
+
+          <!-- Postponed Fields -->
+          <div id="stuPostponedFields" class="hidden space-y-4">
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
+              ℹ️ الحصة المؤجلة لا تُخصم من الباقة ولا تُحسب كمستحقات مالية، وتظهر في جدول التعويضات.
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">التاريخ الأصلي للحصة</label>
+                <input type="date" id="stuPostDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">سبب التأجيل</label>
+                <select id="stuPostReason" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold">
+                  <option value="ظرف للطالب">ظرف للطالب</option>
+                  <option value="ظرف للمعلم">ظرف للمعلم</option>
+                  <option value="امتحانات مدرسية">امتحانات مدرسية</option>
+                  <option value="أخرى">أخرى</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">موعد التعويض المقترح (اختياري)</label>
+              <input type="text" id="stuMakeupDate" placeholder="مثال: الخميس 5 عصراً" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+            </div>
+          </div>
+
+          <button onclick="savePrivateSession()" id="stuSaveSessionBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+            حفظ الحصة وتجهيز تقرير واتساب 📲
+          </button>
+        </div>
+
+        <!-- Sub-Tab: Curriculum -->
+        <div id="stu-panel-curriculum" class="stu-panel hidden space-y-3"></div>
+
+        <!-- Sub-Tab: Accounts & History -->
+        <div id="stu-panel-accounts" class="stu-panel hidden space-y-4">
+          <div id="stuAccountSummaryCard" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80"></div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+            <h3 class="text-xs font-extrabold text-slate-500">سجل المدفوعات</h3>
+            <div id="stuPaymentsList" class="space-y-2"></div>
+          </div>
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-extrabold text-slate-500 px-1">سجل الحصص (المنجزة والمؤجلة)</h3>
+            <div id="stuSessionsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SMALL GROUPS ==================== -->
+    <section id="tab-groups" class="main-tab hidden space-y-4">
+      <!-- Groups List -->
+      <div id="groupsListView" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <button onclick="setStageFilter('all')" data-stage="all" class="stage-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0">الكل</button>
+            <button onclick="setStageFilter('ابتدائي')" data-stage="ابتدائي" class="stage-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0">ابتدائي</button>
+            <button onclick="setStageFilter('إعدادي')" data-stage="إعدادي" class="stage-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0">إعدادي</button>
+            <button onclick="setStageFilter('ثانوي')" data-stage="ثانوي" class="stage-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0">ثانوي</button>
+          </div>
+          <button onclick="openGroupModal(false)" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-extrabold">+ مجموعة جديدة</button>
+        </div>
+        <div id="groupsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <!-- Group Detail View -->
+      <div id="groupDetailView" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <button onclick="state.activeGroupId = null; renderAll();" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold flex items-center gap-1">
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              <span>الرجوع للمجموعات</span>
+            </button>
+            <button onclick="openGroupModal(true)" class="px-3 py-1.5 rounded-xl bg-navy-50 hover:bg-navy-100 text-navy-700 text-xs font-extrabold">✏️ تعديل المجموعة</button>
+          </div>
+          <div class="flex items-start justify-between gap-3 pt-1">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 font-black text-xl flex items-center justify-center shrink-0">👥</div>
+              <div>
+                <h2 id="grpName" class="text-base sm:text-lg font-black text-navy-900"></h2>
+                <div class="flex flex-wrap gap-1.5 mt-0.5">
+                  <span id="grpGrade" class="px-2 py-0.5 rounded-md bg-navy-50 text-navy-700 text-[11px] font-bold"></span>
+                  <span id="grpSubject" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[11px] font-bold"></span>
+                </div>
+                <p id="grpSchedule" class="text-[11px] text-slate-500 font-semibold mt-1"></p>
+              </div>
+            </div>
+            <span id="grpMembersBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 shrink-0">0 طلاب</span>
+          </div>
+        </div>
+
+        <!-- Group Sub-tabs -->
+        <div class="bg-white p-1.5 rounded-2xl border border-slate-200/80 grid grid-cols-4 gap-1 shadow-xs">
+          <button onclick="state.groupSubTab='log'; renderGroupDetail();" data-grptab="log" class="grp-subtab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition">📝 تسجيل حصة</button>
+          <button onclick="state.groupSubTab='members'; renderGroupDetail();" data-grptab="members" class="grp-subtab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition">👥 الطلاب</button>
+          <button onclick="state.groupSubTab='curriculum'; renderGroupDetail();" data-grptab="curriculum" class="grp-subtab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition">📚 المنهج</button>
+          <button onclick="state.groupSubTab='history'; renderGroupDetail();" data-grptab="history" class="grp-subtab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition">🕒 السجل</button>
+        </div>
+
+        <!-- Group Log Panel -->
+        <div id="grp-panel-log" class="grp-panel space-y-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+            <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl">
+              <button type="button" onclick="setGrpLogStatus('completed')" id="grpStatusCompletedBtn" class="py-2.5 rounded-lg text-xs font-extrabold transition">✅ تمت الحصة</button>
+              <button type="button" onclick="setGrpLogStatus('postponed')" id="grpStatusPostponedBtn" class="py-2.5 rounded-lg text-xs font-extrabold transition">⏳ تأجيل حصة المجموعة</button>
+            </div>
+
+            <div id="grpCompletedFields" class="space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-bold text-slate-600">الدرس المشروح للمجموعة</label>
+                  <button type="button" onclick="toggleGrpCustomLesson()" id="grpCustomBtn" class="text-[11px] font-extrabold text-amber-600 underline">أو اكتب درساً مخصصاً</button>
+                </div>
+                <select id="grpLessonSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-semibold"></select>
+                <input type="text" id="grpCustomTopic" placeholder="اكتب عنوان الدرس أو المراجعة..." class="hidden w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الحصة</label>
+                  <input type="date" id="grpLogDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">الواجب المطلوب للمجموعة</label>
+                  <input type="text" id="grpLogHomework" placeholder="مثال: حل تدريبات ص 30" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+                </div>
+              </div>
+            </div>
+
+            <div id="grpPostponedFields" class="hidden space-y-3">
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
+                ℹ️ تأجيل حصة المجموعة لا يخصم من أي طالب، ويظهر في قائمة التأجيلات.
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">التاريخ الأصلي</label>
+                  <input type="date" id="grpPostDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">سبب التأجيل</label>
+                  <select id="grpPostReason" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold">
+                    <option value="ظرف للطلاب">ظرف للطلاب</option>
+                    <option value="ظرف للمعلم">ظرف للمعلم</option>
+                    <option value="امتحانات مدرسية">امتحانات مدرسية</option>
+                    <option value="أخرى">أخرى</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">موعد التعويض المقترح (اختياري)</label>
+                <input type="text" id="grpMakeupDate" placeholder="مثال: الجمعة 4 عصراً" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+              </div>
+            </div>
+          </div>
+
+          <div id="grpAttendanceSection" class="space-y-2.5">
+            <h3 class="text-xs font-extrabold text-slate-600 px-1">الحضور والتقييم والدفع لكل طالب</h3>
+            <div id="grpAttendanceList" class="space-y-3"></div>
+          </div>
+
+          <button onclick="saveGroupSession()" id="grpSaveSessionBtn" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+            حفظ حصة المجموعة وتجهيز تقارير واتساب 📲
+          </button>
+        </div>
+
+        <!-- Group Members Panel -->
+        <div id="grp-panel-members" class="grp-panel hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-navy-900">طلاب المجموعة وحساباتهم</h3>
+            <button onclick="openMemberModal(false)" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-navy-900 text-xs font-extrabold">+ إضافة طالب للمجموعة</button>
+          </div>
+          <div id="grpMembersContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- Group Curriculum Panel -->
+        <div id="grp-panel-curriculum" class="grp-panel hidden space-y-3"></div>
+
+        <!-- Group History Panel -->
+        <div id="grp-panel-history" class="grp-panel hidden space-y-3">
+          <div id="grpHistoryList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SCHEDULE & POSTPONED ==================== -->
+    <section id="tab-schedule" class="main-tab hidden space-y-5">
+      <!-- Postponed Sessions Tracker -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-amber-200 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
+            <i data-lucide="clock" class="w-5 h-5 text-amber-600"></i>
+            <span>الحصص المؤجلة (في انتظار التعويض)</span>
+          </h2>
+          <span id="postponedBadgeCount" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">0</span>
+        </div>
+        <div id="postponedTrackerList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Weekly Schedule Overview -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3.5">
+        <h2 class="text-sm sm:text-base font-extrabold text-navy-900 flex items-center gap-2">
+          <i data-lucide="calendar-days" class="w-5 h-5 text-navy-700"></i>
+          <span>جدول المواعيد الأسبوعي (برايفيت ومجموعات)</span>
+        </h2>
+        <div id="weeklyScheduleList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-30 safe-bottom shadow-[0_-4px_15px_rgba(0,0,0,0.05)]">
+    <div class="grid grid-cols-4 px-2 py-1.5">
+      <button onclick="switchTab('dashboard')" data-mnav="dashboard" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold gap-1 transition">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span>التحكم</span>
+      </button>
+      <button onclick="switchTab('private')" data-mnav="private" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold gap-1 transition">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span>برايفيت</span>
+      </button>
+      <button onclick="switchTab('groups')" data-mnav="groups" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold gap-1 transition">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span>مجموعات</span>
+      </button>
+      <button onclick="switchTab('schedule')" data-mnav="schedule" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold gap-1 transition">
+        <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+        <span>الجدول</span>
+        <span id="mobilePostDot" class="hidden absolute top-1 left-4 w-2 h-2 rounded-full bg-amber-500"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Quick Add Choice Modal -->
+  <div id="quickAddModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-xs p-5 space-y-3 text-center shadow-xl">
+      <h3 class="text-base font-extrabold text-navy-900">ماذا تريد أن تضيف؟</h3>
+      <button onclick="closeModal('quickAddModal'); openStudentModal(false);" class="w-full py-3 rounded-xl bg-navy-900 text-white text-xs font-extrabold flex items-center justify-center gap-2">
+        <i data-lucide="user-plus" class="w-4 h-4"></i>
+        <span>طالب برايفيت فردي جديد</span>
+      </button>
+      <button onclick="closeModal('quickAddModal'); openGroupModal(false);" class="w-full py-3 rounded-xl bg-amber-500 text-navy-900 text-xs font-extrabold flex items-center justify-center gap-2">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span>مجموعة صغيرة جديدة</span>
+      </button>
+      <button onclick="closeModal('quickAddModal')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">إلغاء</button>
+    </div>
+  </div>
+
+  <!-- Add/Edit Private Student Modal -->
+  <div id="studentModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden my-auto">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="stuModalTitle" class="font-extrabold text-base">إضافة طالب برايفيت</h3>
+        <button onclick="closeModal('studentModal')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-5 space-y-3.5 max-h-[75vh] overflow-y-auto">
+        <input type="hidden" id="editStuId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">اسم الطالب</label>
+          <input type="text" id="mStuName" placeholder="مثال: سارة أحمد" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">الصف الدراسي</label>
+            <select id="mStuGrade" onchange="autoSelectSubject('mStuGrade','mStuSubject')" class="grade-select w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المادة</label>
+            <select id="mStuSubject" class="subject-select w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">واتساب ولي الأمر</label>
+            <input type="tel" id="mStuPhone" dir="ltr" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-right" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المواعيد</label>
+            <input type="text" id="mStuSchedule" placeholder="سبت وتلات 5 م" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+          </div>
+        </div>
+        <!-- Payment Mode Selection -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <label class="block text-xs font-extrabold text-navy-900">نظام الدفع وسعر الاتفاق</label>
+          <select id="mStuPayMode" onchange="togglePayModeFields('mStu')" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-extrabold">
+            <option value="package">بالباقة / بالشهر (مثال: 8 حصص)</option>
+            <option value="per_session">بالحصة (الدفع بعد كل حصة)</option>
+          </select>
+          <div id="mStuPkgFields" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">عدد حصص الباقة</label>
+                <input type="number" id="mStuPkgSize" value="8" min="1" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">سعر الباقة المتفق عليه (ج.م)</label>
+                <input type="number" id="mStuPkgFee" value="1200" min="0" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">توقيت دفع الباقة</label>
+              <select id="mStuPkgTiming" onchange="togglePrepaidCheck('mStu')" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold">
+                <option value="postpaid">الدفع بعد اكتمال الباقة (آجل - الافتراضي)</option>
+                <option value="prepaid">دفع مقدم (قبل بدء الباقة)</option>
+              </select>
+            </div>
+            <label id="mStuPrepaidNowWrap" class="hidden flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 p-2 rounded-lg cursor-pointer">
+              <input type="checkbox" id="mStuPrepaidNow" class="w-4 h-4 rounded text-emerald-600" />
+              <span>تم استلام مقدم الباقة فعلياً الآن (يُضاف للمحصّل)</span>
+            </label>
+          </div>
+          <div id="mStuSessionFields" class="hidden">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">سعر الحصة المتفق عليه (ج.م)</label>
+            <input type="number" id="mStuSessionFee" value="150" min="0" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
+          </div>
+          <p class="text-[10px] font-bold text-slate-500">ℹ️ إدخال السعر هنا هو «سعر الاتفاق» فقط ولا يُحسب كمبلغ محصّل إلا عند تأكيد الاستلام.</p>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <button id="deleteStuBtn" onclick="confirmDeleteStudent()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-extrabold">حذف الطالب</button>
+        <div class="flex gap-2 mr-auto">
+          <button onclick="closeModal('studentModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إلغاء</button>
+          <button onclick="savePrivateStudent()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-extrabold">حفظ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Group Modal -->
+  <div id="groupModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="grpModalTitle" class="font-extrabold text-base">إضافة مجموعة صغيرة</h3>
+        <button onclick="closeModal('groupModal')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <input type="hidden" id="editGrpId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">اسم المجموعة</label>
+          <input type="text" id="mGrpName" placeholder="مثال: مجموعة سبت وتلات - 3 إعدادي" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">الصف الدراسي</label>
+            <select id="mGrpGrade" onchange="autoSelectSubject('mGrpGrade','mGrpSubject')" class="grade-select w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">المادة</label>
+            <select id="mGrpSubject" class="subject-select w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">مواعيد المجموعة</label>
+          <input type="text" id="mGrpSchedule" placeholder="السبت والثلاثاء 3:00 عصراً" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold" />
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <button id="deleteGrpBtn" onclick="confirmDeleteGroup()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-extrabold">حذف المجموعة</button>
+        <div class="flex gap-2 mr-auto">
+          <button onclick="closeModal('groupModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إلغاء</button>
+          <button onclick="saveGroup()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-extrabold">حفظ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Group Member Modal -->
+  <div id="memberModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-md shadow-xl overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="memberModalTitle" class="font-extrabold text-base">إضافة طالب للمجموعة</h3>
+        <button onclick="closeModal('memberModal')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <input type="hidden" id="editMemId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">اسم الطالب</label>
+          <input type="text" id="mMemName" placeholder="مثال: مريم خالد" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">واتساب ولي الأمر</label>
+          <input type="tel" id="mMemPhone" dir="ltr" placeholder="010xxxxxxxx" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-right" />
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <label class="block text-xs font-extrabold text-navy-900">نظام الدفع للطالب</label>
+          <select id="mMemPayMode" onchange="togglePayModeFields('mMem')" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-extrabold">
+            <option value="package">بالباقة / بالشهر</option>
+            <option value="per_session">بالحصة</option>
+          </select>
+          <div id="mMemPkgFields" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">حصص الباقة</label>
+                <input type="number" id="mMemPkgSize" value="8" min="1" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">سعر الباقة (ج.م)</label>
+                <input type="number" id="mMemPkgFee" value="600" min="0" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">توقيت دفع الباقة</label>
+              <select id="mMemPkgTiming" onchange="togglePrepaidCheck('mMem')" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold">
+                <option value="postpaid">الدفع بعد اكتمال الباقة (آجل - الافتراضي)</option>
+                <option value="prepaid">دفع مقدم (قبل بدء الباقة)</option>
+              </select>
+            </div>
+            <label id="mMemPrepaidNowWrap" class="hidden flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 p-2 rounded-lg cursor-pointer">
+              <input type="checkbox" id="mMemPrepaidNow" class="w-4 h-4 rounded text-emerald-600" />
+              <span>تم استلام مقدم الباقة فعلياً الآن</span>
+            </label>
+          </div>
+          <div id="mMemSessionFields" class="hidden">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">سعر الحصة (ج.م)</label>
+            <input type="number" id="mMemSessionFee" value="100" min="0" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold" />
+          </div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+        <button id="deleteMemBtn" onclick="confirmDeleteMember()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-extrabold">إزالة الطالب</button>
+        <div class="flex gap-2 mr-auto">
+          <button onclick="closeModal('memberModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إلغاء</button>
+          <button onclick="saveGroupMember()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-extrabold">حفظ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Renew / Collect Package Modal -->
+  <div id="renewModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="renewModalTitle" class="font-extrabold text-base">تحصيل قيمة الباقة وبدء باقة جديدة</h3>
+        <button onclick="closeModal('renewModal')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <input type="hidden" id="renewTargetType" />
+        <input type="hidden" id="renewTargetId" />
+        <input type="hidden" id="renewGroupId" />
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">المبلغ المستلم فعلياً (ج.م)</label>
+          <input type="number" id="renewAmount" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">عدد حصص الباقة الجديدة</label>
+          <input type="number" id="renewSize" min="1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الاستلام</label>
+          <input type="date" id="renewDate" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold" />
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button onclick="closeModal('renewModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إلغاء</button>
+        <button onclick="executeRenewPackage()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">تأكيد التحصيل ✓</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Reports Modal -->
+  <div id="reportsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl w-full max-w-lg shadow-xl overflow-hidden my-auto">
+      <div class="bg-emerald-700 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="reportsModalTitle" class="font-extrabold text-base">تقارير واتساب</h3>
+        <button onclick="closeModal('reportsModal')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div id="reportsModalBody" class="p-4 sm:p-5 space-y-4 max-h-[75vh] overflow-y-auto bg-slate-50"></div>
+      <div class="px-5 py-3 bg-white border-t border-slate-100 text-left">
+        <button onclick="closeModal('reportsModal')" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-extrabold">تم، إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Curriculum Unit/Lesson Modal -->
+  <div id="currItemModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="currModalTitle" class="font-extrabold text-base">إضافة عنصر</h3>
+        <button onclick="closeModal('currItemModal')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <input type="hidden" id="currModalType" />
+        <input type="hidden" id="currModalUnitId" />
+        <input type="hidden" id="currModalLessonId" />
+        <input type="text" id="currModalInput" placeholder="اكتب العنوان هنا..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+        <button onclick="closeModal('currItemModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إلغاء</button>
+        <button onclick="saveCurriculumItem()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-extrabold">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Plan Modal -->
+  <div id="copyPlanModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-base">نسخ خطة المنهج من</h3>
+        <button onclick="closeModal('copyPlanModal')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div id="copyPlanList" class="p-4 space-y-2 max-h-[60vh] overflow-y-auto"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 text-left">
+        <button onclick="closeModal('copyPlanModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Cloud Sync Modal -->
+  <div id="settingsModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-base">الإعدادات والمزامنة السحابية</h3>
+        <button onclick="closeModal('settingsModal')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <!-- Cloud Sync Info Card -->
+        <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+              <i data-lucide="cloud" class="w-4 h-4 text-emerald-600"></i>
+              <span>المزامنة السحابية التلقائية</span>
+            </span>
+            <span id="settingsSyncStatus" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold">متصل</span>
+          </div>
+          <p class="text-[11px] text-emerald-800 font-semibold leading-relaxed">
+            جميع تعديلاتك تُحفظ لحظياً على السحابة وتظهر تلقائياً على الكمبيوتر والموبايل.
+          </p>
+          <div class="flex items-center justify-between gap-2 bg-white/80 px-2.5 py-1.5 rounded-lg border border-emerald-200/70">
+            <span class="text-[10px] font-bold text-slate-500 shrink-0">الحساب / المعرّف:</span>
+            <span id="cloudUserIdDisplay" class="text-[10px] font-mono text-slate-700 truncate" dir="ltr">جاري التحميل...</span>
+            <button onclick="copyTextToClipboard(document.getElementById('cloudUserIdDisplay').textContent)" class="text-[10px] font-extrabold text-emerald-700 hover:underline shrink-0">نسخ</button>
+          </div>
+          <button id="cloudLogoutBtn" onclick="window.handleCloudLogout && window.handleCloudLogout()" class="hidden w-full py-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-extrabold border border-rose-200 transition">
+            تسجيل الخروج من الحساب
+          </button>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1.5">اسم المعلم (توقيع رسائل واتساب)</label>
+          <div class="flex gap-2">
+            <input type="text" id="teacherNameInput" placeholder="مثال: أ/ أحمد محمود" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold" />
+            <button onclick="saveTeacherName()" class="px-4 py-2 rounded-xl bg-navy-900 text-white text-xs font-extrabold">حفظ</button>
+          </div>
+        </div>
+        <hr class="border-slate-100" />
+        <div class="space-y-2.5">
+          <button onclick="triggerInstallApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-xs transition">📲 تثبيت التطبيق على شاشة الموبايل</button>
+          <button onclick="exportBackup()" class="w-full py-3 rounded-xl bg-navy-50 hover:bg-navy-100 text-navy-900 font-extrabold text-xs">📥 تصدير نسخة احتياطية (JSON)</button>
+          <label class="w-full py-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-extrabold text-xs flex items-center justify-center cursor-pointer border border-amber-200">
+            <span>📤 استيراد نسخة احتياطية</span>
+            <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+          </label>
+          <button onclick="confirmResetDemo()" class="w-full py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-extrabold text-xs">🔄 إعادة تعيين البيانات التجريبية</button>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 text-left">
+        <button onclick="closeModal('settingsModal')" class="px-4 py-2 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Standalone Cloud Login / Register Modal (Used outside preview) -->
+  <div id="authModal" class="fixed inset-0 bg-navy-900/95 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm shadow-2xl overflow-hidden">
+      <div class="bg-navy-900 text-white px-6 py-6 text-center space-y-2">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+          <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+        </div>
+        <h3 class="text-lg font-black">رفيق المعلم PRO</h3>
+        <p class="text-xs text-slate-300 font-medium">سجّل دخولك لمزامنة بياناتك بين الكمبيوتر والموبايل</p>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+          <button type="button" id="authTabLogin" onclick="window.setAuthMode('login')" class="py-2 rounded-lg text-xs font-extrabold transition bg-white text-navy-900 shadow-xs">تسجيل الدخول</button>
+          <button type="button" id="authTabRegister" onclick="window.setAuthMode('register')" class="py-2 rounded-lg text-xs font-extrabold transition text-slate-500">حساب جديد (لأول مرة)</button>
+        </div>
+        <div id="authErrorBox" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold leading-relaxed"></div>
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">البريد الإلكتروني</label>
+            <input type="email" id="authEmailInput" dir="ltr" placeholder="name@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-right focus:outline-none focus:ring-2 focus:ring-navy-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">كلمة المرور (6 أحرف فأكثر)</label>
+            <input type="password" id="authPassInput" dir="ltr" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-right focus:outline-none focus:ring-2 focus:ring-navy-700" />
+          </div>
+        </div>
+        <button type="button" id="authSubmitBtn" onclick="window.submitCloudAuth()" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-extrabold shadow-md transition">دخول ومزامنة البيانات</button>
+        <p class="text-[11px] text-center text-slate-400 font-semibold">استخدم نفس الإيميل وكلمة المرور على الموبايل والكمبيوتر</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div id="installGuideModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl overflow-hidden">
+      <div class="bg-navy-900 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-extrabold text-base">📲 تثبيت اختصار التطبيق</h3>
+        <button onclick="closeModal('installGuideModal')" class="text-white/80 hover:text-white text-xl font-bold">&times;</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs text-slate-700 leading-relaxed max-h-[75vh] overflow-y-auto">
+        <div id="localFileInstallWarn" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-bold">
+          ⚠️ أنت فاتح الملف من ذاكرة الجهاز مباشرة (<code>file://</code>)، لذلك المتصفح يخفي خيار التثبيت! ارفع الملف على <b>Netlify Drop</b> وافتح الرابط في Chrome أو Safari ليظهر لك خيار التثبيت فوراً.
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
+          <p class="font-extrabold text-navy-900">🤖 لموبايل الأندرويد (Google Chrome):</p>
+          <p class="font-semibold">1. اضغط على الـ 3 نقط <b>(⋮)</b> أعلى المتصفح.</p>
+          <p class="font-semibold">2. اختر <b>«الإضافة إلى الشاشة الرئيسية»</b> (Add to Home screen) ثم <b>إضافة</b>.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <p class="font-extrabold text-navy-900">🍎 لموبايل الآيفون (Safari):</p>
+          <p class="font-semibold">1. اضغط على زر المشاركة <b>(⬆️)</b> أسفل الشاشة.</p>
+          <p class="font-semibold">2. اختر <b>«إضافة إلى الصفحة الرئيسية»</b> (Add to Home Screen).</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <p class="font-extrabold text-navy-900">💻 للكمبيوتر (Chrome / Edge):</p>
+          <p class="font-semibold">1. اضغط على الـ 3 نقط <b>(⋮)</b> ← <b>حفظ ومشاركة</b> (Cast, save, and share).</p>
+          <p class="font-semibold">2. اختر <b>«إنشاء اختصار»</b> (Create shortcut) وفعّل <b>«الفتح كنافذة»</b> (Open as window).</p>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 text-left">
+        <button onclick="closeModal('installGuideModal')" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-extrabold">فهمت، إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl p-5 space-y-4 text-center">
+      <h3 id="confirmTitle" class="text-base font-extrabold text-navy-900">تأكيد</h3>
+      <p id="confirmMessage" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="closeModal('confirmModal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">إلغاء</button>
+        <button id="confirmActionBtn" class="flex-1 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-extrabold">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-navy-900 text-white px-5 py-3 rounded-2xl shadow-xl text-xs font-bold items-center gap-2">
+    <span id="toastIcon">✅</span>
+    <span id="toastMessage">تم بنجاح</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const GRADES_LIST = [
+      { group: 'المرحلة الابتدائية', items: ['رابعة ابتدائي', 'خامسة ابتدائي', 'سادسة ابتدائي'] },
+      { group: 'المرحلة الإعدادية', items: ['أولى إعدادي', 'تانية إعدادي', 'تالتة إعدادي'] },
+      { group: 'المرحلة الثانوية', items: ['أولى ثانوي', 'تانية ثانوي (عام)', 'تانية ثانوي (بكالوريا)'] }
+    ];
+    const SUBJECTS_LIST = ['دراسات اجتماعية', 'تاريخ وطني', 'تاريخ', 'جغرافيا'];
+    const PERF_OPTIONS = ['ممتاز ⭐', 'جيد جداً 👍', 'جيد 👌', 'يحتاج متابعة ⚠️'];
+    const HW_OPTIONS = ['تم بالكامل ✅', 'ناقص 📝', 'لم يُعمل ❌', 'لا يوجد ➖'];
+
+    let financeChartInst = null;
+    let perfChartInst = null;
+
+    /**
+     * Full 22-Session Curriculum for 2nd Sec Baccalaureate National History
+     */
+    function getBac2HistoryPlan(completedCount = 0) {
+      const ts = Date.now() + Math.floor(Math.random() * 1000);
+      const units = [
+        {
+          id: `u1_${ts}`, title: 'الوحدة الأولى: مصر بين الماضي والحاضر',
+          lessons: [
+            'بناء الدولة المصرية واستمرارها (حصة 1: الأركان الأربعة)',
+            'بناء الدولة المصرية واستمرارها (حصة 2: المقومات الطبيعية والبشرية)',
+            'الدولة المصرية القديمة ومقاومة الاحتلال (حصة 1: الهكسوس والفرس)',
+            'الدولة المصرية القديمة ومقاومة الاحتلال (حصة 2: الإسكندر والبطالمة والرومان)',
+            'التحولات الكبرى في العصر الوسيط (حصة 1: السياسي والاجتماعي)',
+            'التحولات الكبرى في العصر الوسيط (حصة 2: الثقافي والعمراني والاقتصادي)',
+            'التحولات الكبرى في العصر الحديث (حصة 1: السياسي والاقتصادي)',
+            'التحولات الكبرى في العصر الحديث (حصة 2: الاجتماعي والفكري)',
+            'مراجعة وامتحان الوحدة الأولى'
+          ]
+        },
+        {
+          id: `u2_${ts}`, title: 'الوحدة الثانية: تحولات القوة وبناء الوعي',
+          lessons: [
+            'سياسات الاحتلال بمصر في العصر الحديث',
+            'صمود الشعب المصري ومقاومة الاحتلال',
+            'ثورة 23 يوليو 1952 (حصة 1: المقدمات والتحول السياسي)',
+            'ثورة 23 يوليو 1952 (حصة 2: الإنجازات والتحولات)',
+            'الهوية الوطنية والاستعمار الجديد (حصة 1: المفاهيم والعولمة)',
+            'الهوية الوطنية والاستعمار الجديد (حصة 2: دور المؤسسات)',
+            'مراجعة وامتحان الوحدة الثانية'
+          ]
+        },
+        {
+          id: `u3_${ts}`, title: 'الوحدة الثالثة: مصر وقضايا التحرر الوطني',
+          lessons: [
+            'حركات التحرر ضد فرنسا وإيطاليا (حصة 1: المغرب العربي)',
+            'حركات التحرر ضد فرنسا وإيطاليا (حصة 2: سوريا ولبنان وليبيا)',
+            'حركات التحرر ضد بريطانيا وإسبانيا',
+            'مرتكزات الدور المصري إقليمياً ودولياً',
+            'دور مصر في دعم حركات التحرر الوطني',
+            'مراجعة وامتحان الوحدة الثالثة'
+          ]
+        }
+      ];
+      let idx = 0;
+      return units.map(u => ({
+        id: u.id,
+        title: u.title,
+        lessons: u.lessons.map((title, li) => {
+          idx++;
+          return { id: `${u.id}_l${li}`, title, completed: idx <= completedCount };
+        })
+      }));
+    }
+
+    function getStarterPlan(completedCount = 0) {
+      const ts = Date.now() + Math.floor(Math.random() * 1000);
+      let idx = 0;
+      const units = [
+        { id: `su1_${ts}`, title: 'الوحدة الأولى', lessons: ['الدرس الأول', 'الدرس الثاني', 'الدرس الثالث', 'مراجعة وامتحان الوحدة الأولى'] },
+        { id: `su2_${ts}`, title: 'الوحدة الثانية', lessons: ['الدرس الأول', 'الدرس الثاني', 'مراجعة وامتحان الوحدة الثانية'] }
+      ];
+      return units.map(u => ({
+        id: u.id, title: u.title,
+        lessons: u.lessons.map((t, i) => { idx++; return { id: `${u.id}_l${i}`, title: t, completed: idx <= completedCount }; })
+      }));
+    }
+
+    function getStageFromGrade(grade) {
+      if (grade.includes('ابتدائي')) return 'ابتدائي';
+      if (grade.includes('إعدادي')) return 'إعدادي';
+      return 'ثانوي';
+    }
+
+    /**
+     * DEFAULT REALISTIC SAMPLE DATA
+     */
+    function getDefaultState() {
+      const prep3Curr = [
+        {
+          id: 'g1_u1', title: 'الوحدة الأولى: الجغرافيا الطبيعية للعالم',
+          lessons: [
+            { id: 'g1_l1', title: 'قارات العالم (الموقع والمساحة)', completed: true },
+            { id: 'g1_l2', title: 'تضاريس العالم', completed: true },
+            { id: 'g1_l3', title: 'المناخ والنبات الطبيعي في العالم', completed: false },
+            { id: 'g1_l4', title: 'مراجعة وامتحان الوحدة الأولى', completed: false }
+          ]
+        },
+        {
+          id: 'g1_u2', title: 'الوحدة الثانية: مصر والعثمانيون والحملة الفرنسية',
+          lessons: [
+            { id: 'g1_l5', title: 'مصر بين المماليك والعثمانيين', completed: false },
+            { id: 'g1_l6', title: 'الحملة الفرنسية على مصر', completed: false },
+            { id: 'g1_l7', title: 'مراجعة وامتحان الوحدة الثانية', completed: false }
+          ]
+        }
+      ];
+
+      return {
+        teacherName: 'أ/ محمد عبد الله',
+        activeTab: 'dashboard',
+        stageFilter: 'all',
+        searchQuery: '',
+        activeStudentId: null,
+        activeGroupId: null,
+        studentSubTab: 'log',
+        groupSubTab: 'log',
+        openUnits: {},
+        students: [
+          {
+            id: 'stu_sara',
+            name: 'سارة أحمد',
+            grade: 'تانية ثانوي (بكالوريا)',
+            subject: 'تاريخ وطني',
+            parentPhone: '01012345678',
+            schedule: 'السبت والثلاثاء 5:00 عصراً',
+            paymentMode: 'package',
+            packageTiming: 'postpaid', // الدفع بعد اكتمال الباقة
+            packagePaid: false,
+            packageSize: 8,
+            packageFee: 1200,
+            sessionsUsed: 3, // 3 من 8 -> باقة جارية (لم تُحصّل بعد)
+            sessionFee: 150,
+            curriculum: getBac2HistoryPlan(3),
+            sessions: [
+              { id: 's_3', status: 'completed', date: '2026-12-03', topic: 'الدولة المصرية القديمة ومقاومة الاحتلال (حصة 1: الهكسوس والفرس)', performance: 'ممتاز ⭐', homework: 'تم بالكامل ✅', quizScore: 18, quizMax: 20, notes: 'حل تدريبات كتاب الامتحان ص 55', paymentStatus: 'package', feeCharged: 0, sessionNumInPkg: 3 },
+              { id: 's_2', status: 'completed', date: '2026-11-30', topic: 'بناء الدولة المصرية واستمرارها (حصة 2: المقومات الطبيعية والبشرية)', performance: 'جيد جداً 👍', homework: 'تم بالكامل ✅', quizScore: 17, quizMax: 20, notes: 'حل التدريب الثاني ص 19', paymentStatus: 'package', feeCharged: 0, sessionNumInPkg: 2 },
+              { id: 's_1', status: 'completed', date: '2026-11-26', topic: 'بناء الدولة المصرية واستمرارها (حصة 1: الأركان الأربعة)', performance: 'ممتاز ⭐', homework: 'لا يوجد ➖', quizScore: null, quizMax: 20, notes: 'حل التدريب الأول ص 17', paymentStatus: 'package', feeCharged: 0, sessionNumInPkg: 1 }
+            ],
+            payments: [] // 0 محصّل لأن الباقة جارية والدفع بعد الاكتمال
+          },
+          {
+            id: 'stu_omar',
+            name: 'عمر خالد',
+            grade: 'سادسة ابتدائي',
+            subject: 'دراسات اجتماعية',
+            parentPhone: '01198765432',
+            schedule: 'الأحد والأربعاء 4:00 عصراً',
+            paymentMode: 'per_session',
+            packageTiming: 'postpaid',
+            packagePaid: false,
+            packageSize: 8,
+            packageFee: 1000,
+            sessionsUsed: 0,
+            sessionFee: 150,
+            curriculum: getStarterPlan(2),
+            sessions: [
+              { id: 'o_post_1', status: 'postponed', date: '2026-12-05', topic: '', postponeReason: 'ظرف للطالب', makeupDate: 'الخميس 5 عصراً', makeupDone: false, paymentStatus: 'none', feeCharged: 0 },
+              { id: 'o_2', status: 'completed', date: '2026-12-02', topic: 'الدرس الثاني', performance: 'جيد جداً 👍', homework: 'تم بالكامل ✅', quizScore: 16, quizMax: 20, notes: 'مراجعة الخرائط', paymentStatus: 'unpaid', feeCharged: 150 },
+              { id: 'o_1', status: 'completed', date: '2026-11-29', topic: 'الدرس الأول', performance: 'ممتاز ⭐', homework: 'لا يوجد ➖', quizScore: 19, quizMax: 20, notes: 'حفظ التعريفات الأساسية', paymentStatus: 'paid', feeCharged: 150 }
+            ],
+            payments: [
+              { id: 'p_o_1', date: '2026-11-29', amount: 150, type: 'session', note: 'حصة: الدرس الأول' }
+            ]
+          }
+        ],
+        groups: [
+          {
+            id: 'grp_prep3',
+            name: 'مجموعة سبت وتلات - تالتة إعدادي',
+            grade: 'تالتة إعدادي',
+            subject: 'دراسات اجتماعية',
+            schedule: 'السبت والثلاثاء 3:00 عصراً',
+            curriculum: prep3Curr,
+            members: [
+              {
+                id: 'mem_youssef', name: 'يوسف طارق', parentPhone: '01211112222',
+                paymentMode: 'package', packageTiming: 'postpaid', packagePaid: false,
+                packageSize: 8, packageFee: 600, sessionsUsed: 8, sessionFee: 100, // 8/8 مكتملة مستحقة التحصيل!
+                payments: []
+              },
+              {
+                id: 'mem_mariam', name: 'مريم خالد', parentPhone: '01233334444',
+                paymentMode: 'package', packageTiming: 'postpaid', packagePaid: false,
+                packageSize: 8, packageFee: 600, sessionsUsed: 5, sessionFee: 100, // 5/8 باقة جارية
+                payments: []
+              },
+              {
+                id: 'mem_ziad', name: 'زياد علي', parentPhone: '01255556666',
+                paymentMode: 'per_session', packageTiming: 'postpaid', packagePaid: false,
+                packageSize: 8, packageFee: 600, sessionsUsed: 0, sessionFee: 100,
+                payments: [{ id: 'pz_1', date: '2026-11-29', amount: 100, type: 'session', note: 'حصة: قارات العالم' }]
+              }
+            ],
+            sessions: [
+              {
+                id: 'gs_2', status: 'completed', date: '2026-12-02', topic: 'تضاريس العالم', sharedHomework: 'تحديد الجبال والهضاب على خريطة صماء',
+                records: [
+                  { memberId: 'mem_youssef', memberName: 'يوسف طارق', parentPhone: '01211112222', status: 'present', performance: 'ممتاز ⭐', homework: 'تم بالكامل ✅', quizScore: 19, quizMax: 20, paymentStatus: 'package', feeCharged: 0, sessionNumInPkg: 8 },
+                  { memberId: 'mem_mariam', memberName: 'مريم خالد', parentPhone: '01233334444', status: 'present', performance: 'جيد جداً 👍', homework: 'تم بالكامل ✅', quizScore: 17, quizMax: 20, paymentStatus: 'package', feeCharged: 0, sessionNumInPkg: 5 },
+                  { memberId: 'mem_ziad', memberName: 'زياد علي', parentPhone: '01255556666', status: 'present', performance: 'جيد 👌', homework: 'ناقص 📝', quizScore: 15, quizMax: 20, paymentStatus: 'unpaid', feeCharged: 100 }
+                ]
+              },
+              {
+                id: 'gs_1', status: 'completed', date: '2026-11-29', topic: 'قارات العالم (الموقع والمساحة)', sharedHomework: 'حل أسئلة الدرس الأول',
+                records: [
+                  { memberId: 'mem_youssef', memberName: 'يوسف طارق', parentPhone: '01211112222', status: 'present', performance: 'ممتاز ⭐', homework: 'تم بالكامل ✅', quizScore: 18, quizMax: 20, paymentStatus: 'package', feeCharged: 0, sessionNumInPkg: 7 },
+                  { memberId: 'mem_mariam', memberName: 'مريم خالد', parentPhone: '01233334444', status: 'present', performance: 'جيد جداً 👍', homework: 'تم بالكامل ✅', quizScore: 16, quizMax: 20, paymentStatus: 'package', feeCharged: 0, sessionNumInPkg: 4 },
+                  { memberId: 'mem_ziad', memberName: 'زياد علي', parentPhone: '01255556666', status: 'present', performance: 'جيد جداً 👍', homework: 'تم بالكامل ✅', quizScore: 16, quizMax: 20, paymentStatus: 'paid', feeCharged: 100 }
+                ]
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    let state = getDefaultState();
+    let stuForm = { status: 'completed', isCustom: false, perf: PERF_OPTIONS[0], hw: HW_OPTIONS[0], payStatus: 'unpaid' };
+    let grpForm = { status: 'completed', isCustom: false, attendance: {} };
+
+    /**
+     * Save current application state to Cloud Storage
+     */
+    function saveState() {
+      if (typeof window.cloudSaveState === 'function') {
+        window.cloudSaveState(state);
+      }
+    }
+
+    /**
+     * Called when real-time data arrives from Cloud Storage
+     */
+    window.onCloudDataReceived = function(remoteState, isInitial) {
+      if (remoteState && Array.isArray(remoteState.students) && Array.isArray(remoteState.groups)) {
+        // Keep current local navigation state during live updates unless initial load
+        const keepNav = isInitial ? {} : {
+          activeTab: state.activeTab,
+          activeStudentId: state.activeStudentId,
+          activeGroupId: state.activeGroupId,
+          studentSubTab: state.studentSubTab,
+          groupSubTab: state.groupSubTab,
+          stageFilter: state.stageFilter,
+          searchQuery: state.searchQuery
+        };
+        state = { ...getDefaultState(), ...remoteState, ...keepNav };
+        renderAll();
+      }
+    };
+
+    /**
+     * Called when cloud is ready with no existing data yet (first-time setup)
+     */
+    window.onCloudReady = function(shouldSeedDefault) {
+      if (shouldSeedDefault) {
+        saveState();
+      }
+      renderAll();
+    };
+
+    /**
+     * Update Cloud Sync indicator in header and settings modal
+     */
+    window.updateSyncUI = function(status, label) {
+      const dot = document.getElementById('cloudSyncDot');
+      const txt = document.getElementById('cloudSyncText');
+      const setSt = document.getElementById('settingsSyncStatus');
+      if (!dot || !txt) return;
+
+      txt.textContent = label;
+      if (setSt) setSt.textContent = label;
+
+      if (status === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        if (setSt) setSt.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold';
+      } else if (status === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        if (setSt) setSt.className = 'px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        if (setSt) setSt.className = 'px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold';
+      }
+    };
+
+    function populateSelects() {
+      document.querySelectorAll('.grade-select').forEach(sel => {
+        sel.innerHTML = GRADES_LIST.map(g =>
+          `<optgroup label="${g.group}">${g.items.map(i => `<option value="${i}">${i}</option>`).join('')}</optgroup>`
+        ).join('');
+      });
+      document.querySelectorAll('.subject-select').forEach(sel => {
+        sel.innerHTML = SUBJECTS_LIST.map(s => `<option value="${s}">${s}</option>`).join('');
+      });
+    }
+
+    function autoSelectSubject(gradeId, subjId) {
+      const g = document.getElementById(gradeId).value;
+      const s = document.getElementById(subjId);
+      if (g.includes('ابتدائي') || g.includes('إعدادي')) s.value = 'دراسات اجتماعية';
+      else if (g.includes('بكالوريا')) s.value = 'تاريخ وطني';
+      else s.value = 'تاريخ';
+    }
+
+    function togglePayModeFields(prefix) {
+      const mode = document.getElementById(`${prefix}PayMode`).value;
+      document.getElementById(`${prefix}PkgFields`).classList.toggle('hidden', mode !== 'package');
+      document.getElementById(`${prefix}SessionFields`).classList.toggle('hidden', mode !== 'per_session');
+      if (mode === 'package') togglePrepaidCheck(prefix);
+    }
+
+    function togglePrepaidCheck(prefix) {
+      const timing = document.getElementById(`${prefix}PkgTiming`).value;
+      const isEdit = !!document.getElementById(prefix === 'mStu' ? 'editStuId' : 'editMemId').value;
+      document.getElementById(`${prefix}PrepaidNowWrap`).classList.toggle('hidden', timing !== 'prepaid' || isEdit);
+    }
+
+    /**
+     * ANALYTICS & HELPER CALCULATIONS (ACCURATE POST-PAID / PRE-PAID / PER-SESSION LOGIC)
+     */
+    function getPackageFinancialState(entity) {
+      // Returns: 'due' (completed postpaid or unpaid prepaid), 'ongoing' (in-progress postpaid), or 'paid' (paid prepaid)
+      if (entity.paymentMode !== 'package') return 'none';
+      const timing = entity.packageTiming || 'postpaid';
+      if (timing === 'postpaid') {
+        return entity.sessionsUsed >= entity.packageSize ? 'due' : 'ongoing';
+      } else {
+        return entity.packagePaid ? 'paid' : 'due';
+      }
+    }
+
+    function getPrivateUnpaidDues(stu) {
+      let total = (stu.sessions || []).filter(s => s.status === 'completed' && s.paymentStatus === 'unpaid')
+        .reduce((sum, s) => sum + (Number(s.feeCharged) || Number(stu.sessionFee) || 0), 0);
+      if (getPackageFinancialState(stu) === 'due') {
+        total += (Number(stu.packageFee) || 0);
+      }
+      return total;
+    }
+
+    function getMemberUnpaidDues(grp, memberId) {
+      let total = 0;
+      const m = (grp.members || []).find(x => x.id === memberId);
+      (grp.sessions || []).forEach(s => {
+        if (s.status === 'completed') {
+          (s.records || []).forEach(r => {
+            if (r.memberId === memberId && r.status === 'present' && r.paymentStatus === 'unpaid') {
+              total += (Number(r.feeCharged) || (m ? Number(m.sessionFee) : 0) || 0);
+            }
+          });
+        }
+      });
+      if (m && getPackageFinancialState(m) === 'due') {
+        total += (Number(m.packageFee) || 0);
+      }
+      return total;
+    }
+
+    function getAllPostponedActive() {
+      const list = [];
+      state.students.forEach(stu => {
+        (stu.sessions || []).forEach(s => {
+          if (s.status === 'postponed' && !s.makeupDone) {
+            list.push({ type: 'private', ownerId: stu.id, ownerName: stu.name, phone: stu.parentPhone, grade: stu.grade, subject: stu.subject, session: s });
+          }
+        });
+      });
+      state.groups.forEach(grp => {
+        (grp.sessions || []).forEach(s => {
+          if (s.status === 'postponed' && !s.makeupDone) {
+            list.push({ type: 'group', ownerId: grp.id, ownerName: grp.name, grade: grp.grade, subject: grp.subject, session: s, group: grp });
+          }
+        });
+      });
+      return list;
+    }
+
+    function getAllLessonsFlat(curr) {
+      return (curr || []).flatMap(u => u.lessons || []);
+    }
+
+    /**
+     * NAVIGATION
+     */
+    function switchTab(tab) {
+      state.activeTab = tab;
+      if (tab !== 'private') state.activeStudentId = null;
+      if (tab !== 'groups') state.activeGroupId = null;
+      saveState();
+      renderAll();
+    }
+
+    function setStageFilter(stage) {
+      state.stageFilter = stage;
+      renderAll();
+    }
+
+    function renderAll() {
+      // Update Nav Counts & Active States
+      document.getElementById('navPrivCount').textContent = state.students.length;
+      document.getElementById('navGrpCount').textContent = state.groups.length;
+      const postCount = getAllPostponedActive().length;
+      const navPost = document.getElementById('navPostCount');
+      navPost.textContent = postCount;
+      navPost.classList.toggle('hidden', postCount === 0);
+      document.getElementById('mobilePostDot').classList.toggle('hidden', postCount === 0);
+
+      document.querySelectorAll('.desktop-nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === state.activeTab;
+        btn.className = `desktop-nav-btn px-3.5 py-2 rounded-lg text-xs font-extrabold transition flex items-center gap-1.5 ${
+          active ? 'bg-white text-navy-900 shadow-xs' : 'text-slate-300 hover:bg-white/10'
+        }`;
+      });
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const active = btn.dataset.mnav === state.activeTab;
+        btn.className = `mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-extrabold gap-1 transition ${
+          active ? 'text-navy-900 bg-navy-50' : 'text-slate-400'
+        }`;
+      });
+
+      document.querySelectorAll('.stage-btn').forEach(btn => {
+        const active = btn.dataset.stage === state.stageFilter;
+        btn.className = `stage-btn px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition shrink-0 ${
+          active ? 'bg-navy-900 text-white' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+        }`;
+      });
+
+      document.querySelectorAll('.main-tab').forEach(t => t.classList.add('hidden'));
+      const activeTabEl = document.getElementById(`tab-${state.activeTab}`) || document.getElementById('tab-dashboard');
+      if (activeTabEl) activeTabEl.classList.remove('hidden');
+
+      if (state.activeTab === 'dashboard') renderDashboard();
+      else if (state.activeTab === 'private') renderPrivateTab();
+      else if (state.activeTab === 'groups') renderGroupsTab();
+      else if (state.activeTab === 'schedule') renderScheduleTab();
+
+      lucide.createIcons();
+    }
+
+    /**
+     * ==================== TAB 1: DASHBOARD ====================
+     */
+    function renderDashboard() {
+      let totalCollected = 0;
+      let totalPending = 0;
+      let totalOngoing = 0;
+      let ongoingCount = 0;
+      let totalCompleted = 0;
+      let totalStudentsCount = state.students.length;
+      const alerts = [];
+      const perfData = [];
+
+      // Process Private Students
+      state.students.forEach(stu => {
+        totalCollected += (stu.payments || []).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const sessionDues = (stu.sessions || []).filter(s => s.status === 'completed' && s.paymentStatus === 'unpaid')
+          .reduce((sum, s) => sum + (Number(s.feeCharged) || Number(stu.sessionFee) || 0), 0);
+        totalPending += sessionDues;
+
+        const pkgState = getPackageFinancialState(stu);
+        if (pkgState === 'due') {
+          totalPending += (Number(stu.packageFee) || 0);
+          const isPre = stu.packageTiming === 'prepaid';
+          alerts.push({
+            color: 'rose', icon: 'banknote',
+            title: isPre ? `مقدم باقة غير مستلم: ${stu.name}` : `باقة مكتملة مستحقة التحصيل: ${stu.name}`,
+            sub: isPre ? `قيمة الباقة ${stu.packageFee} ج.م (مقدم)` : `أتم ${stu.sessionsUsed}/${stu.packageSize} حصص • المستحق: ${stu.packageFee} ج.م`,
+            btnText: isPre ? 'تأكيد استلام المقدم' : 'تحصيل وبدء باقة جديدة',
+            action: () => isPre ? confirmPrepaidReceived('private', stu.id) : openRenewModal('private', stu.id)
+          });
+        } else if (pkgState === 'ongoing') {
+          totalOngoing += (Number(stu.packageFee) || 0);
+          ongoingCount++;
+        }
+
+        if (sessionDues > 0) {
+          alerts.push({
+            color: 'rose', icon: 'banknote',
+            title: `حصص غير مدفوعة: ${stu.name}`,
+            sub: `المستحق: ${sessionDues} ج.م (دفع بالحصة)`,
+            btnText: 'تحصيل الآن',
+            action: () => collectPrivateDues(stu.id)
+          });
+        }
+
+        const compSessions = (stu.sessions || []).filter(s => s.status === 'completed');
+        totalCompleted += compSessions.length;
+
+        const quizzes = compSessions.filter(s => s.quizScore !== null && s.quizScore !== '' && s.quizMax > 0);
+        if (quizzes.length > 0) {
+          const avg = Math.round(quizzes.reduce((sum, q) => sum + ((q.quizScore / q.quizMax) * 100), 0) / quizzes.length);
+          perfData.push({ label: stu.name, avg });
+        }
+      });
+
+      // Process Groups
+      state.groups.forEach(grp => {
+        const compGrpSessions = (grp.sessions || []).filter(s => s.status === 'completed');
+        totalCompleted += compGrpSessions.length;
+        totalStudentsCount += (grp.members || []).length;
+
+        (grp.members || []).forEach(m => {
+          totalCollected += (m.payments || []).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+          let mSessionDues = 0;
+          compGrpSessions.forEach(s => {
+            (s.records || []).forEach(r => {
+              if (r.memberId === m.id && r.status === 'present' && r.paymentStatus === 'unpaid') {
+                mSessionDues += (Number(r.feeCharged) || Number(m.sessionFee) || 0);
+              }
+            });
+          });
+          totalPending += mSessionDues;
+
+          const pkgState = getPackageFinancialState(m);
+          if (pkgState === 'due') {
+            totalPending += (Number(m.packageFee) || 0);
+            const isPre = m.packageTiming === 'prepaid';
+            alerts.push({
+              color: 'rose', icon: 'banknote',
+              title: isPre ? `مقدم باقة غير مستلم: ${m.name} (${grp.name})` : `باقة مكتملة مستحقة: ${m.name} (${grp.name})`,
+              sub: isPre ? `قيمة الباقة ${m.packageFee} ج.م` : `أتم ${m.sessionsUsed}/${m.packageSize} حصص • المستحق: ${m.packageFee} ج.م`,
+              btnText: isPre ? 'استلام المقدم' : 'تحصيل وبدء باقة',
+              action: () => isPre ? confirmPrepaidReceived('member', m.id, grp.id) : openRenewModal('member', m.id, grp.id)
+            });
+          } else if (pkgState === 'ongoing') {
+            totalOngoing += (Number(m.packageFee) || 0);
+            ongoingCount++;
+          }
+
+          if (mSessionDues > 0) {
+            alerts.push({
+              color: 'rose', icon: 'banknote',
+              title: `حصة غير مدفوعة: ${m.name} (${grp.name})`,
+              sub: `المستحق: ${mSessionDues} ج.م`,
+              btnText: 'تحصيل الآن',
+              action: () => collectMemberDues(grp.id, m.id)
+            });
+          }
+
+          const mQuizzes = [];
+          compGrpSessions.forEach(s => {
+            (s.records || []).forEach(r => {
+              if (r.memberId === m.id && r.status === 'present' && r.quizScore !== null && r.quizScore !== '' && r.quizMax > 0) {
+                mQuizzes.push((r.quizScore / r.quizMax) * 100);
+              }
+            });
+          });
+          if (mQuizzes.length > 0) {
+            const avg = Math.round(mQuizzes.reduce((a, b) => a + b, 0) / mQuizzes.length);
+            perfData.push({ label: m.name, avg });
+          }
+        });
+      });
+
+      // Postponed Alerts
+      const postponedList = getAllPostponedActive();
+      postponedList.forEach(p => {
+        alerts.push({
+          color: 'amber', icon: 'clock',
+          title: `حصة مؤجلة: ${p.ownerName}`,
+          sub: `${p.session.postponeReason} ${p.session.makeupDate ? '• التعويض المقترح: ' + p.session.makeupDate : ''}`,
+          btnText: 'تأكيد التعويض',
+          action: () => markMakeupDone(p.type, p.ownerId, p.session.id)
+        });
+      });
+
+      // Update KPIs
+      document.getElementById('kpiCollected').textContent = `${totalCollected.toLocaleString('ar-EG')} ج.م`;
+      document.getElementById('kpiPending').textContent = `${totalPending.toLocaleString('ar-EG')} ج.م`;
+      document.getElementById('kpiOngoing').textContent = `${totalOngoing.toLocaleString('ar-EG')} ج.م`;
+      document.getElementById('kpiOngoingSub').textContent = `${ongoingCount} باقات قيد التنفيذ (دفع بعد الاكتمال)`;
+      document.getElementById('kpiTotalStudents').textContent = totalStudentsCount;
+      document.getElementById('kpiCompleted').textContent = totalCompleted;
+      document.getElementById('kpiPostponed').textContent = postponedList.length;
+
+      // Render Alerts
+      document.getElementById('dashAlertsCount').textContent = alerts.length;
+      const alertsEl = document.getElementById('dashAlertsList');
+      alertsEl.innerHTML = '';
+      if (alerts.length === 0) {
+        alertsEl.innerHTML = '<p class="text-xs font-bold text-emerald-600 bg-emerald-50 p-3 rounded-xl text-center">ممتاز! لا توجد مستحقات متأخرة أو حصص مؤجلة حالياً 🎉</p>';
+      } else {
+        alerts.forEach((a, idx) => {
+          const isRose = a.color === 'rose';
+          const div = document.createElement('div');
+          div.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl border ${isRose ? 'bg-rose-50/70 border-rose-200' : 'bg-amber-50/70 border-amber-200'}`;
+          div.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${isRose ? 'bg-rose-100 text-rose-600' : 'bg-amber-100 text-amber-700'}">
+                <i data-lucide="${a.icon}" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-navy-900">${escapeHtml(a.title)}</p>
+                <p class="text-[11px] font-semibold text-slate-600">${escapeHtml(a.sub)}</p>
+              </div>
+            </div>
+            <button id="alertBtn_${idx}" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-white shrink-0 transition ${isRose ? 'bg-rose-600 hover:bg-rose-700' : 'bg-amber-600 hover:bg-amber-700'}">${a.btnText}</button>
+          `;
+          alertsEl.appendChild(div);
+          div.querySelector(`#alertBtn_${idx}`).onclick = a.action;
+        });
+      }
+
+      // Render Charts
+      renderCharts(totalCollected, totalPending, totalOngoing, perfData);
+
+      // Render Curriculum Progress Overview
+      const currEl = document.getElementById('dashCurriculumList');
+      currEl.innerHTML = '';
+      const allEntities = [
+        ...state.students.map(s => ({ type: 'private', id: s.id, name: s.name, badge: 'فردي', grade: s.grade, subject: s.subject, curr: s.curriculum })),
+        ...state.groups.map(g => ({ type: 'group', id: g.id, name: g.name, badge: 'مجموعة', grade: g.grade, subject: g.subject, curr: g.curriculum }))
+      ];
+
+      allEntities.forEach(ent => {
+        const flat = getAllLessonsFlat(ent.curr);
+        const done = flat.filter(l => l.completed).length;
+        const pct = flat.length > 0 ? Math.round((done / flat.length) * 100) : 0;
+        const nextL = flat.find(l => !l.completed);
+
+        const card = document.createElement('div');
+        card.onclick = () => {
+          if (ent.type === 'private') { state.activeTab = 'private'; state.activeStudentId = ent.id; state.studentSubTab = 'curriculum'; }
+          else { state.activeTab = 'groups'; state.activeGroupId = ent.id; state.groupSubTab = 'curriculum'; }
+          renderAll();
+        };
+        card.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-navy-700 transition cursor-pointer space-y-2';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${ent.type === 'private' ? 'bg-navy-100 text-navy-900' : 'bg-amber-100 text-amber-800'}">${ent.badge}</span>
+              <h4 class="text-xs font-extrabold text-navy-900">${escapeHtml(ent.name)}</h4>
+            </div>
+            <span class="text-xs font-black text-navy-900">${pct}%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-l from-amber-500 to-navy-900 rounded-full" style="width:${pct}%"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-500 font-semibold">
+            <span>${done} / ${flat.length} حصة</span>
+            <span class="truncate max-w-[65%]">القادم: ${escapeHtml(nextL ? nextL.title : 'مكتمل 🎉')}</span>
+          </div>
+        `;
+        currEl.appendChild(card);
+      });
+    }
+    function renderCharts(collected, pending, ongoing, perfData) {
+      const fCtx = document.getElementById('financeChart').getContext('2d');
+      if (financeChartInst) financeChartInst.destroy();
+      const hasAny = (collected + pending + ongoing) > 0;
+      financeChartInst = new Chart(fCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['المحصّل فعلياً', 'مستحقات واجبة التحصيل', 'باقات جارية (لم تكتمل)'],
+          datasets: [{
+            data: hasAny ? [collected, pending, ongoing] : [1, 0, 0],
+            backgroundColor: ['#059669', '#dc2626', '#d97706'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { font: { family: 'Cairo', weight: 'bold', size: 11 } } }
+          }
+        }
+      });
+
+      const pCtx = document.getElementById('performanceChart').getContext('2d');
+      if (perfChartInst) perfChartInst.destroy();
+      perfChartInst = new Chart(pCtx, {
+        type: 'bar',
+        data: {
+          labels: perfData.length ? perfData.map(d => d.label) : ['لا توجد درجات بعد'],
+          datasets: [{
+            label: 'متوسط الكويزات (%)',
+            data: perfData.length ? perfData.map(d => d.avg) : [0],
+            backgroundColor: '#1e293b',
+            borderRadius: 8,
+            maxBarThickness: 36
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { beginAtZero: true, max: 100, ticks: { font: { family: 'Cairo' } } },
+            x: { ticks: { font: { family: 'Cairo', weight: 'bold', size: 11 } } }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    /**
+     * ==================== TAB 2: PRIVATE 1-ON-1 ====================
+     */
+    function getActiveStudent() {
+      return state.students.find(s => s.id === state.activeStudentId) || null;
+    }
+
+    function renderPrivateTab() {
+      if (state.activeStudentId && getActiveStudent()) {
+        document.getElementById('privateListView').classList.add('hidden');
+        document.getElementById('privateDetailView').classList.remove('hidden');
+        renderPrivateDetail();
+      } else {
+        document.getElementById('privateDetailView').classList.add('hidden');
+        document.getElementById('privateListView').classList.remove('hidden');
+        renderPrivateList();
+      }
+    }
+
+    function renderPrivateList() {
+      const grid = document.getElementById('privateCardsGrid');
+      grid.innerHTML = '';
+      const q = (state.searchQuery || '').trim().toLowerCase();
+      const list = state.students.filter(s => {
+        const matchStage = state.stageFilter === 'all' || getStageFromGrade(s.grade) === state.stageFilter;
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.grade.toLowerCase().includes(q);
+        return matchStage && matchQ;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-xs font-bold text-slate-400">لا يوجد طلاب مطابقون للبحث.</div>`;
+        return;
+      }
+
+      list.forEach(stu => {
+        const dues = getPrivateUnpaidDues(stu);
+        const pkgState = getPackageFinancialState(stu);
+        const flat = getAllLessonsFlat(stu.curriculum);
+        const done = flat.filter(l => l.completed).length;
+        const postCount = (stu.sessions || []).filter(s => s.status === 'postponed' && !s.makeupDone).length;
+
+        let badgeHtml = '';
+        if (stu.paymentMode === 'package') {
+          if (pkgState === 'due') {
+            badgeHtml = `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">مكتملة ${stu.sessionsUsed}/${stu.packageSize} • مستحق</span>`;
+          } else if (pkgState === 'ongoing') {
+            badgeHtml = `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-800">جارية ${stu.sessionsUsed}/${stu.packageSize}</span>`;
+          } else {
+            badgeHtml = `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700">مقدم ✓ ${stu.sessionsUsed}/${stu.packageSize}</span>`;
+          }
+        } else {
+          badgeHtml = dues > 0
+            ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-700">مستحق ${dues} ج.م</span>`
+            : `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700">بالحصة (${stu.sessionFee} ج) ✓</span>`;
+        }
+
+        const card = document.createElement('div');
+        card.onclick = () => { state.activeStudentId = stu.id; state.studentSubTab = 'log'; renderAll(); };
+        card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:border-navy-700 transition cursor-pointer space-y-3';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 font-black text-lg flex items-center justify-center shrink-0">${escapeHtml(stu.name.charAt(0))}</div>
+              <div>
+                <h3 class="text-sm font-extrabold text-navy-900">${escapeHtml(stu.name)}</h3>
+                <div class="flex flex-wrap gap-1 mt-0.5">
+                  <span class="px-2 py-0.5 rounded-md bg-navy-50 text-navy-700 text-[10px] font-bold">${escapeHtml(stu.grade)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold">${escapeHtml(stu.subject)}</span>
+                </div>
+              </div>
+            </div>
+            ${badgeHtml}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-500 pt-2 border-t border-slate-100">
+            <span>📚 المنهج: ${done}/${flat.length}</span>
+            ${postCount > 0 ? `<span class="text-amber-600">⏳ ${postCount} مؤجلة</span>` : `<span class="text-navy-700">فتح الملف ←</span>`}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderPrivateDetail() {
+      const stu = getActiveStudent();
+      if (!stu) return;
+
+      document.getElementById('stuAvatar').textContent = stu.name.charAt(0);
+      document.getElementById('stuName').textContent = stu.name;
+      document.getElementById('stuGrade').textContent = stu.grade;
+      document.getElementById('stuSubject').textContent = stu.subject;
+      document.getElementById('stuSchedule').textContent = stu.schedule ? `🗓️ ${stu.schedule}` : '';
+
+      const pmBadge = document.getElementById('stuPayModeBadge');
+      const headerStatus = document.getElementById('stuHeaderStatus');
+      if (stu.paymentMode === 'package') {
+        pmBadge.textContent = `بالباقة (${stu.packageFee} ج.م)`;
+        pmBadge.className = 'px-2 py-0.5 rounded-md bg-navy-100 text-navy-900 text-[11px] font-extrabold';
+        headerStatus.innerHTML = `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${stu.sessionsUsed >= stu.packageSize - 1 ? 'bg-rose-100 text-rose-700' : 'bg-navy-50 text-navy-900'}">${stu.sessionsUsed} / ${stu.packageSize} حصص</span>`;
+      } else {
+        const dues = getPrivateUnpaidDues(stu);
+        pmBadge.textContent = `بالحصة (${stu.sessionFee} ج.م)`;
+        pmBadge.className = 'px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-extrabold';
+        headerStatus.innerHTML = dues > 0
+          ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-700">مستحقات: ${dues} ج.م</span>`
+          : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700">خالص ✓</span>`;
+      }
+
+      document.querySelectorAll('.stu-subtab').forEach(btn => {
+        const active = btn.dataset.stutab === state.studentSubTab;
+        btn.className = `stu-subtab py-2.5 rounded-xl text-xs font-extrabold transition ${active ? 'bg-navy-900 text-white' : 'text-slate-500 hover:text-navy-900'}`;
+      });
+      document.querySelectorAll('.stu-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`stu-panel-${state.studentSubTab}`).classList.remove('hidden');
+
+      if (state.studentSubTab === 'log') prepareStuLogForm(stu);
+      else if (state.studentSubTab === 'curriculum') renderCurriculumInto('stu-panel-curriculum', stu.curriculum);
+      else if (state.studentSubTab === 'accounts') renderStuAccounts(stu);
+    }
+
+    function setStuLogStatus(st) {
+      stuForm.status = st;
+      const isComp = st === 'completed';
+      document.getElementById('stuStatusCompletedBtn').className = `py-2.5 rounded-lg text-xs font-extrabold transition ${isComp ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600'}`;
+      document.getElementById('stuStatusPostponedBtn').className = `py-2.5 rounded-lg text-xs font-extrabold transition ${!isComp ? 'bg-amber-500 text-navy-900 shadow-xs' : 'text-slate-600'}`;
+      document.getElementById('stuCompletedFields').classList.toggle('hidden', !isComp);
+      document.getElementById('stuPostponedFields').classList.toggle('hidden', isComp);
+      document.getElementById('stuSaveSessionBtn').textContent = isComp ? 'حفظ الحصة وتجهيز تقرير واتساب 📲' : 'تسجيل التأجيل وتجهيز إشعار واتساب ⏳';
+    }
+
+    function prepareStuLogForm(stu) {
+      const today = new Date().toISOString().split('T')[0];
+      if (!document.getElementById('stuLogDate').value) document.getElementById('stuLogDate').value = today;
+      if (!document.getElementById('stuPostDate').value) document.getElementById('stuPostDate').value = today;
+      populateLessonSelect('stuLessonSelect', stu.curriculum);
+      setStuLogStatus(stuForm.status);
+
+      renderChips('stuPerfChips', PERF_OPTIONS, stuForm.perf, 'bg-navy-900 text-white border-navy-900', v => { stuForm.perf = v; prepareStuLogForm(stu); });
+      renderChips('stuHwChips', HW_OPTIONS, stuForm.hw, 'bg-amber-500 text-navy-900 border-amber-500 font-extrabold', v => { stuForm.hw = v; prepareStuLogForm(stu); });
+
+      const payBox = document.getElementById('stuPerSessionPayBox');
+      if (stu.paymentMode === 'per_session') {
+        payBox.classList.remove('hidden');
+        document.getElementById('stuPerSessionFeeText').textContent = stu.sessionFee;
+        updateStuPayToggleUI();
+      } else {
+        payBox.classList.add('hidden');
+      }
+    }
+
+    function updateStuPayToggleUI() {
+      const paid = stuForm.payStatus === 'paid';
+      document.getElementById('stuPayPaidBtn').className = `py-2 rounded-lg text-xs font-extrabold border transition ${paid ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200'}`;
+      document.getElementById('stuPayUnpaidBtn').className = `py-2 rounded-lg text-xs font-extrabold border transition ${!paid ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200'}`;
+    }
+
+    function toggleStuCustomLesson() {
+      stuForm.isCustom = !stuForm.isCustom;
+      document.getElementById('stuLessonSelect').classList.toggle('hidden', stuForm.isCustom);
+      document.getElementById('stuCustomTopic').classList.toggle('hidden', !stuForm.isCustom);
+      document.getElementById('stuCustomBtn').textContent = stuForm.isCustom ? 'العودة لقائمة المنهج' : 'أو اكتب درساً مخصصاً';
+    }
+
+    function savePrivateSession() {
+      const stu = getActiveStudent();
+      if (!stu) return;
+
+      if (stuForm.status === 'postponed') {
+        const date = document.getElementById('stuPostDate').value || new Date().toISOString().split('T')[0];
+        const reason = document.getElementById('stuPostReason').value;
+        const makeupDate = document.getElementById('stuMakeupDate').value.trim();
+        const sObj = { id: 'sp_' + Date.now(), status: 'postponed', date, topic: '', postponeReason: reason, makeupDate, makeupDone: false, paymentStatus: 'none', feeCharged: 0 };
+        stu.sessions.unshift(sObj);
+        saveState();
+        document.getElementById('stuMakeupDate').value = '';
+        showToast('تم تسجيل تأجيل الحصة ⏳');
+        renderAll();
+        const msg = buildPostponeMessage(stu.name, date, reason, makeupDate);
+        openReportsModal(`إشعار تأجيل: ${stu.name}`, [{ name: stu.name, phone: stu.parentPhone, badge: 'مؤجلة ⏳', message: msg }]);
+        return;
+      }
+
+      // Completed Session
+      let topic = '';
+      if (stuForm.isCustom) {
+        topic = document.getElementById('stuCustomTopic').value.trim() || 'حصة مراجعة وتطبيقات';
+      } else {
+        const lid = document.getElementById('stuLessonSelect').value;
+        const found = getAllLessonsFlat(stu.curriculum).find(l => l.id === lid);
+        topic = found ? found.title : 'حصة شرح';
+        if (found && document.getElementById('stuAutoMarkLesson').checked) found.completed = true;
+      }
+
+      const date = document.getElementById('stuLogDate').value || new Date().toISOString().split('T')[0];
+      const qScoreRaw = document.getElementById('stuQuizScore').value.trim();
+      const quizScore = qScoreRaw !== '' ? Number(qScoreRaw) : null;
+      const quizMax = Number(document.getElementById('stuQuizMax').value) || 20;
+      const notes = document.getElementById('stuLogNotes').value.trim();
+
+      let paymentStatus = 'package';
+      let feeCharged = 0;
+      let sessionNumInPkg = null;
+
+      if (stu.paymentMode === 'package') {
+        stu.sessionsUsed += 1;
+        sessionNumInPkg = stu.sessionsUsed;
+      } else {
+        paymentStatus = stuForm.payStatus;
+        feeCharged = Number(stu.sessionFee) || 0;
+        if (paymentStatus === 'paid' && feeCharged > 0) {
+          stu.payments.unshift({ id: 'pay_' + Date.now(), date, amount: feeCharged, type: 'session', note: `حصة: ${topic}` });
+        }
+      }
+
+      const sObj = {
+        id: 'sc_' + Date.now(), status: 'completed', date, topic,
+        performance: stuForm.perf, homework: stuForm.hw,
+        quizScore, quizMax, notes, paymentStatus, feeCharged, sessionNumInPkg
+      };
+      stu.sessions.unshift(sObj);
+      saveState();
+
+      document.getElementById('stuQuizScore').value = '';
+      document.getElementById('stuLogNotes').value = '';
+      document.getElementById('stuCustomTopic').value = '';
+
+      showToast('تم حفظ الحصة بنجاح ✅');
+      renderAll();
+
+      const msg = buildSessionReportMessage({
+        studentName: stu.name, grade: stu.grade, subject: stu.subject,
+        date, topic, performance: sObj.performance, homework: sObj.homework,
+        quizScore, quizMax, notes,
+        paymentMode: stu.paymentMode, paymentStatus, feeCharged,
+        sessionNum: sessionNumInPkg, packageSize: stu.packageSize,
+        totalDues: getPrivateUnpaidDues(stu)
+      });
+      openReportsModal(`تقرير حصة: ${stu.name}`, [{ name: stu.name, phone: stu.parentPhone, badge: 'تمت الحصة ✅', message: msg }]);
+    }
+
+    function renderStuAccounts(stu) {
+      const sumCard = document.getElementById('stuAccountSummaryCard');
+      if (stu.paymentMode === 'package') {
+        const pkgState = getPackageFinancialState(stu);
+        const isPostpaid = (stu.packageTiming || 'postpaid') === 'postpaid';
+        const rem = Math.max(0, stu.packageSize - stu.sessionsUsed);
+        sumCard.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-xs font-bold text-slate-500">نظام الباقة (${stu.packageFee} ج.م) • ${isPostpaid ? 'الدفع بعد اكتمال الباقة' : 'دفع مقدم'}</span>
+              <h3 class="text-xl font-black text-navy-900">${stu.sessionsUsed} من ${stu.packageSize} حصص</h3>
+              ${pkgState === 'due'
+                ? `<p class="text-xs font-extrabold text-rose-600">${isPostpaid ? `اكتملت الباقة — مستحق التحصيل (${stu.packageFee} ج.م)` : `مقدم الباقة غير مستلم بعد (${stu.packageFee} ج.م)`}</p>`
+                : pkgState === 'ongoing'
+                  ? `<p class="text-xs font-bold text-amber-700">باقة جارية (الدفع بعد الحصة ${stu.packageSize} • متبقي ${rem} حصص)</p>`
+                  : `<p class="text-xs font-bold text-emerald-600">تم استلام مقدم الباقة ✓ (متبقي ${rem} حصص)</p>`
+              }
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${!isPostpaid && !stu.packagePaid
+                ? `<button onclick="confirmPrepaidReceived('private','${stu.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">💵 تأكيد استلام المقدم (${stu.packageFee} ج.م)</button>`
+                : `<button onclick="openRenewModal('private','${stu.id}')" class="px-4 py-2.5 rounded-xl ${pkgState === 'due' ? 'bg-rose-600 hover:bg-rose-700' : 'bg-navy-900 hover:bg-navy-800'} text-white text-xs font-extrabold">💵 تحصيل قيمة الباقة وبدء باقة جديدة</button>`
+              }
+            </div>
+          </div>
+        `;
+      } else {
+        const dues = getPrivateUnpaidDues(stu);
+        sumCard.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold text-slate-500">نظام الدفع بالحصة (${stu.sessionFee} ج.م / حصة)</span>
+              <h3 class="text-xl font-black ${dues > 0 ? 'text-rose-600' : 'text-emerald-600'} mt-0.5">${dues > 0 ? `مستحقات واجبة التحصيل: ${dues} ج.م` : 'لا توجد مستحقات متأخرة ✓'}</h3>
+            </div>
+            ${dues > 0 ? `<button onclick="collectPrivateDues('${stu.id}')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">💵 تحصيل المستحقات (${dues} ج.م)</button>` : ''}
+          </div>
+        `;
+      }
+
+      // Payments List
+      const payEl = document.getElementById('stuPaymentsList');
+      payEl.innerHTML = (stu.payments || []).length
+        ? stu.payments.map(p => `
+            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 text-xs">
+              <div><span class="font-extrabold text-navy-900">${escapeHtml(p.note || 'دفعة')}</span> <span class="text-slate-400">• ${formatDateArabic(p.date)}</span></div>
+              <span class="font-black text-emerald-600">${p.amount} ج.م</span>
+            </div>
+          `).join('')
+        : '<p class="text-xs text-slate-400 text-center py-2">لا توجد مدفوعات مسجلة</p>';
+
+      // Sessions History
+      const sessEl = document.getElementById('stuSessionsList');
+      sessEl.innerHTML = '';
+      (stu.sessions || []).forEach(s => {
+        const isPost = s.status === 'postponed';
+        const div = document.createElement('div');
+        div.className = `bg-white rounded-2xl p-4 shadow-sm border space-y-2 ${isPost ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200/80'}`;
+        if (isPost) {
+          div.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${s.makeupDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
+                ${s.makeupDone ? 'تم التعويض ✓' : '⏳ حصة مؤجلة'} • ${formatDateArabic(s.date)}
+              </span>
+              <span class="text-xs font-bold text-slate-500">${escapeHtml(s.postponeReason)}</span>
+            </div>
+            ${s.makeupDate ? `<p class="text-xs font-bold text-amber-800">موعد التعويض المقترح: ${escapeHtml(s.makeupDate)}</p>` : ''}
+            <div class="flex items-center justify-between pt-2 border-t border-amber-200/60">
+              ${!s.makeupDone ? `<button onclick="markMakeupDone('private','${stu.id}','${s.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">تأكيد التعويض ✓</button>` : '<span></span>'}
+              <button onclick="deletePrivateSession('${s.id}')" class="text-xs font-bold text-rose-500">حذف</button>
+            </div>
+          `;
+        } else {
+          div.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-navy-900">📅 ${formatDateArabic(s.date)}</span>
+              <div class="flex items-center gap-1.5">
+                ${s.quizScore !== null && s.quizScore !== '' ? `<span class="px-2 py-0.5 rounded-md bg-navy-50 text-navy-900 text-[11px] font-extrabold">🎯 ${s.quizScore}/${s.quizMax}</span>` : ''}
+                ${s.paymentStatus === 'unpaid' ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[11px] font-extrabold">آجل (${s.feeCharged} ج.م)</span>` : ''}
+                ${s.paymentStatus === 'paid' ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-extrabold">مدفوعة ✓</span>` : ''}
+              </div>
+            </div>
+            <p class="text-sm font-extrabold text-navy-900">${escapeHtml(s.topic)}</p>
+            <p class="text-xs text-slate-600 font-semibold">${escapeHtml(s.performance)} • الواجب: ${escapeHtml(s.homework)}</p>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <button onclick="reopenPrivateReport('${s.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-extrabold">📲 تقرير واتساب</button>
+              <button onclick="deletePrivateSession('${s.id}')" class="text-xs font-bold text-rose-500">حذف</button>
+            </div>
+          `;
+        }
+        sessEl.appendChild(div);
+      });
+    }
+
+    function collectPrivateDues(stuId) {
+      const stu = state.students.find(s => s.id === stuId);
+      if (!stu) return;
+      const dues = getPrivateUnpaidDues(stu);
+      if (dues <= 0) return;
+      (stu.sessions || []).forEach(s => {
+        if (s.status === 'completed' && s.paymentStatus === 'unpaid') s.paymentStatus = 'paid';
+      });
+      stu.payments.unshift({ id: 'pay_' + Date.now(), date: new Date().toISOString().split('T')[0], amount: dues, type: 'dues', note: 'تحصيل مستحقات متأخرة' });
+      saveState();
+      renderAll();
+      showToast(`تم تحصيل ${dues} ج.م من ${stu.name} ✅`);
+    }
+
+    function deletePrivateSession(sessId) {
+      openConfirmModal('حذف الحصة', 'هل أنت متأكد من حذف هذه الحصة من السجل؟', () => {
+        const stu = getActiveStudent();
+        const s = stu.sessions.find(x => x.id === sessId);
+        if (s && s.status === 'completed' && stu.paymentMode === 'package') {
+          stu.sessionsUsed = Math.max(0, stu.sessionsUsed - 1);
+        }
+        stu.sessions = stu.sessions.filter(x => x.id !== sessId);
+        saveState();
+        renderAll();
+        showToast('تم حذف الحصة');
+      });
+    }
+
+    function reopenPrivateReport(sessId) {
+      const stu = getActiveStudent();
+      const s = stu.sessions.find(x => x.id === sessId);
+      if (!s) return;
+      const msg = buildSessionReportMessage({
+        studentName: stu.name, grade: stu.grade, subject: stu.subject,
+        date: s.date, topic: s.topic, performance: s.performance, homework: s.homework,
+        quizScore: s.quizScore, quizMax: s.quizMax, notes: s.notes,
+        paymentMode: stu.paymentMode, paymentStatus: s.paymentStatus, feeCharged: s.feeCharged,
+        sessionNum: s.sessionNumInPkg, packageSize: stu.packageSize,
+        totalDues: getPrivateUnpaidDues(stu)
+      });
+      openReportsModal(`تقرير حصة: ${stu.name}`, [{ name: stu.name, phone: stu.parentPhone, badge: 'تمت الحصة ✅', message: msg }]);
+    }
+
+    function openMonthlyReportForPrivate() {
+      const stu = getActiveStudent();
+      if (!stu) return;
+      const comp = (stu.sessions || []).filter(s => s.status === 'completed');
+      const post = (stu.sessions || []).filter(s => s.status === 'postponed');
+      const quizzes = comp.filter(s => s.quizScore !== null && s.quizScore !== '' && s.quizMax > 0);
+      const avg = quizzes.length ? Math.round(quizzes.reduce((a, q) => a + ((q.quizScore / q.quizMax) * 100), 0) / quizzes.length) : null;
+      const flat = getAllLessonsFlat(stu.curriculum);
+      const doneL = flat.filter(l => l.completed).length;
+      const pct = flat.length ? Math.round((doneL / flat.length) * 100) : 0;
+      const dues = getPrivateUnpaidDues(stu);
+
+      const msg = buildMonthlySummaryMessage({
+        name: stu.name, grade: stu.grade, subject: stu.subject,
+        attended: comp.length, postponed: post.length, avgQuiz: avg,
+        currPct: pct, currDone: doneL, currTotal: flat.length,
+        paymentMode: stu.paymentMode, sessionsUsed: stu.sessionsUsed, packageSize: stu.packageSize, dues
+      });
+      openReportsModal(`التقرير الشهري الشامل: ${stu.name}`, [{ name: stu.name, phone: stu.parentPhone, badge: 'تقرير شهري 📊', message: msg }]);
+    }
+
+    /**
+     * ==================== TAB 3: SMALL GROUPS ====================
+     */
+    function getActiveGroup() {
+      return state.groups.find(g => g.id === state.activeGroupId) || null;
+    }
+
+    function renderGroupsTab() {
+      if (state.activeGroupId && getActiveGroup()) {
+        document.getElementById('groupsListView').classList.add('hidden');
+        document.getElementById('groupDetailView').classList.remove('hidden');
+        renderGroupDetail();
+      } else {
+        document.getElementById('groupDetailView').classList.add('hidden');
+        document.getElementById('groupsListView').classList.remove('hidden');
+        renderGroupsList();
+      }
+    }
+
+    function renderGroupsList() {
+      const grid = document.getElementById('groupsCardsGrid');
+      grid.innerHTML = '';
+      const list = state.groups.filter(g => state.stageFilter === 'all' || getStageFromGrade(g.grade) === state.stageFilter);
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200 text-xs font-bold text-slate-400">لا توجد مجموعات في هذا القسم.</div>`;
+        return;
+      }
+      list.forEach(grp => {
+        const flat = getAllLessonsFlat(grp.curriculum);
+        const done = flat.filter(l => l.completed).length;
+        const totalDues = (grp.members || []).reduce((s, m) => s + getMemberUnpaidDues(grp, m.id), 0);
+
+        const card = document.createElement('div');
+        card.onclick = () => { state.activeGroupId = grp.id; state.groupSubTab = 'log'; renderAll(); };
+        card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 hover:border-navy-700 transition cursor-pointer space-y-3';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-navy-900 text-amber-400 font-black text-lg flex items-center justify-center shrink-0">👥</div>
+              <div>
+                <h3 class="text-sm font-extrabold text-navy-900">${escapeHtml(grp.name)}</h3>
+                <div class="flex flex-wrap gap-1 mt-0.5">
+                  <span class="px-2 py-0.5 rounded-md bg-navy-50 text-navy-700 text-[10px] font-bold">${escapeHtml(grp.grade)}</span>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold">${escapeHtml(grp.subject)}</span>
+                </div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-700">${(grp.members || []).length} طلاب</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold pt-2 border-t border-slate-100">
+            <span class="text-slate-500">📚 المنهج: ${done}/${flat.length}</span>
+            ${totalDues > 0 ? `<span class="text-rose-600">مستحقات: ${totalDues} ج.م</span>` : '<span class="text-navy-700">إدارة ←</span>'}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderGroupDetail() {
+      const grp = getActiveGroup();
+      if (!grp) return;
+      document.getElementById('grpName').textContent = grp.name;
+      document.getElementById('grpGrade').textContent = grp.grade;
+      document.getElementById('grpSubject').textContent = grp.subject;
+      document.getElementById('grpSchedule').textContent = grp.schedule ? `🗓️ ${grp.schedule}` : '';
+      document.getElementById('grpMembersBadge').textContent = `${(grp.members || []).length} طلاب`;
+
+      document.querySelectorAll('.grp-subtab').forEach(btn => {
+        const active = btn.dataset.grptab === state.groupSubTab;
+        btn.className = `grp-subtab py-2.5 px-1 rounded-xl text-[11px] sm:text-xs font-extrabold transition ${active ? 'bg-navy-900 text-white' : 'text-slate-500 hover:text-navy-900'}`;
+      });
+      document.querySelectorAll('.grp-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`grp-panel-${state.groupSubTab}`).classList.remove('hidden');
+
+      if (state.groupSubTab === 'log') prepareGrpLogForm(grp);
+      else if (state.groupSubTab === 'members') renderGrpMembers(grp);
+      else if (state.groupSubTab === 'curriculum') renderCurriculumInto('grp-panel-curriculum', grp.curriculum);
+      else if (state.groupSubTab === 'history') renderGrpHistory(grp);
+    }
+
+    function setGrpLogStatus(st) {
+      grpForm.status = st;
+      const isComp = st === 'completed';
+      document.getElementById('grpStatusCompletedBtn').className = `py-2.5 rounded-lg text-xs font-extrabold transition ${isComp ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600'}`;
+      document.getElementById('grpStatusPostponedBtn').className = `py-2.5 rounded-lg text-xs font-extrabold transition ${!isComp ? 'bg-amber-500 text-navy-900 shadow-xs' : 'text-slate-600'}`;
+      document.getElementById('grpCompletedFields').classList.toggle('hidden', !isComp);
+      document.getElementById('grpAttendanceSection').classList.toggle('hidden', !isComp);
+      document.getElementById('grpPostponedFields').classList.toggle('hidden', isComp);
+      document.getElementById('grpSaveSessionBtn').textContent = isComp ? 'حفظ حصة المجموعة وتجهيز تقارير واتساب 📲' : 'تسجيل تأجيل حصة المجموعة ⏳';
+    }
+
+    function prepareGrpLogForm(grp) {
+      const today = new Date().toISOString().split('T')[0];
+      if (!document.getElementById('grpLogDate').value) document.getElementById('grpLogDate').value = today;
+      if (!document.getElementById('grpPostDate').value) document.getElementById('grpPostDate').value = today;
+      populateLessonSelect('grpLessonSelect', grp.curriculum);
+      setGrpLogStatus(grpForm.status);
+
+      (grp.members || []).forEach(m => {
+        if (!grpForm.attendance[m.id]) {
+          grpForm.attendance[m.id] = { status: 'present', perf: PERF_OPTIONS[0], hw: HW_OPTIONS[0], quizScore: '', quizMax: 20, payStatus: 'unpaid' };
+        }
+      });
+      renderGrpAttendanceList(grp);
+    }
+
+    function renderGrpAttendanceList(grp) {
+      const c = document.getElementById('grpAttendanceList');
+      c.innerHTML = '';
+      if (!grp.members || grp.members.length === 0) {
+        c.innerHTML = '<div class="bg-white rounded-2xl p-5 text-center text-xs font-bold text-slate-400">أضف طلاباً للمجموعة أولاً من تبويب "الطلاب".</div>';
+        return;
+      }
+      grp.members.forEach(m => {
+        const rec = grpForm.attendance[m.id];
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3';
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-navy-900">${escapeHtml(m.name)}</h4>
+              <p class="text-[11px] font-bold text-slate-500">${m.paymentMode === 'package' ? `بالباقة (${m.sessionsUsed}/${m.packageSize})` : `بالحصة (${m.sessionFee} ج.م)`}</p>
+            </div>
+            <div class="flex bg-slate-100 p-1 rounded-xl gap-1">
+              <button type="button" onclick="grpForm.attendance['${m.id}'].status='present'; renderGrpAttendanceList(getActiveGroup());" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${rec.status==='present'?'bg-emerald-600 text-white':'text-slate-500'}">حاضر</button>
+              <button type="button" onclick="grpForm.attendance['${m.id}'].status='absent'; renderGrpAttendanceList(getActiveGroup());" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${rec.status==='absent'?'bg-rose-600 text-white':'text-slate-500'}">غائب</button>
+              <button type="button" onclick="grpForm.attendance['${m.id}'].status='postponed'; renderGrpAttendanceList(getActiveGroup());" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold ${rec.status==='postponed'?'bg-amber-500 text-navy-900':'text-slate-500'}">مؤجل</button>
+            </div>
+          </div>
+          ${rec.status === 'present' ? `
+            <div class="space-y-2.5 pt-2 border-t border-slate-100">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                ${PERF_OPTIONS.map(opt => `<button type="button" onclick="grpForm.attendance['${m.id}'].perf='${opt}'; renderGrpAttendanceList(getActiveGroup());" class="py-1.5 rounded-lg text-[10px] font-bold border ${rec.perf===opt?'bg-navy-900 text-white border-navy-900':'bg-slate-50 text-slate-600 border-slate-200'}">${opt}</button>`).join('')}
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="number" value="${rec.quizScore}" oninput="grpForm.attendance['${m.id}'].quizScore=this.value" placeholder="درجة الكويز (من 20)" class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold" />
+                ${m.paymentMode === 'per_session' ? `
+                  <div class="grid grid-cols-2 gap-1">
+                    <button type="button" onclick="grpForm.attendance['${m.id}'].payStatus='paid'; renderGrpAttendanceList(getActiveGroup());" class="rounded-lg text-[11px] font-extrabold border ${rec.payStatus==='paid'?'bg-emerald-600 text-white border-emerald-600':'bg-white text-slate-600 border-slate-200'}">مدفوعة</button>
+                    <button type="button" onclick="grpForm.attendance['${m.id}'].payStatus='unpaid'; renderGrpAttendanceList(getActiveGroup());" class="rounded-lg text-[11px] font-extrabold border ${rec.payStatus==='unpaid'?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-600 border-slate-200'}">آجل</button>
+                  </div>
+                ` : '<div class="flex items-center justify-center text-[11px] font-bold text-slate-400 bg-slate-50 rounded-xl">خصم تلقائي من الباقة</div>'}
+              </div>
+            </div>
+          ` : `<p class="text-[11px] font-bold text-slate-500">لن يتم خصم حصة أو احتساب رسوم لهذا الطالب.</p>`}
+        `;
+        c.appendChild(card);
+      });
+    }
+
+    function toggleGrpCustomLesson() {
+      grpForm.isCustom = !grpForm.isCustom;
+      document.getElementById('grpLessonSelect').classList.toggle('hidden', grpForm.isCustom);
+      document.getElementById('grpCustomTopic').classList.toggle('hidden', !grpForm.isCustom);
+      document.getElementById('grpCustomBtn').textContent = grpForm.isCustom ? 'العودة للمنهج' : 'أو اكتب درساً مخصصاً';
+    }
+
+    function saveGroupSession() {
+      const grp = getActiveGroup();
+      if (!grp) return;
+
+      if (grpForm.status === 'postponed') {
+        const date = document.getElementById('grpPostDate').value || new Date().toISOString().split('T')[0];
+        const reason = document.getElementById('grpPostReason').value;
+        const makeupDate = document.getElementById('grpMakeupDate').value.trim();
+        grp.sessions.unshift({ id: 'gsp_' + Date.now(), status: 'postponed', date, topic: '', sharedHomework: '', postponeReason: reason, makeupDate, makeupDone: false, records: [] });
+        saveState();
+        document.getElementById('grpMakeupDate').value = '';
+        showToast('تم تسجيل تأجيل حصة المجموعة ⏳');
+        renderAll();
+        const items = (grp.members || []).map(m => ({
+          name: m.name, phone: m.parentPhone, badge: 'مؤجلة ⏳',
+          message: buildPostponeMessage(m.name, date, reason, makeupDate)
+        }));
+        openReportsModal(`إشعارات تأجيل: ${grp.name}`, items);
+        return;
+      }
+
+      if (!grp.members || grp.members.length === 0) { showToast('أضف طلاباً للمجموعة أولاً', '⚠️'); return; }
+      let topic = '';
+      if (grpForm.isCustom) {
+        topic = document.getElementById('grpCustomTopic').value.trim() || 'حصة مراجعة';
+      } else {
+        const lid = document.getElementById('grpLessonSelect').value;
+        const found = getAllLessonsFlat(grp.curriculum).find(l => l.id === lid);
+        topic = found ? found.title : 'حصة شرح';
+        if (found) found.completed = true;
+      }
+
+      const date = document.getElementById('grpLogDate').value || new Date().toISOString().split('T')[0];
+      const sharedHomework = document.getElementById('grpLogHomework').value.trim();
+
+      const records = grp.members.map(m => {
+        const rec = grpForm.attendance[m.id] || { status: 'present', perf: PERF_OPTIONS[0], hw: HW_OPTIONS[0], quizScore: '', quizMax: 20, payStatus: 'paid' };
+        let paymentStatus = 'none';
+        let feeCharged = 0;
+        let sessionNumInPkg = null;
+
+        if (rec.status === 'present') {
+          if (m.paymentMode === 'package') {
+            m.sessionsUsed += 1;
+            sessionNumInPkg = m.sessionsUsed;
+            paymentStatus = 'package';
+          } else {
+            paymentStatus = rec.payStatus;
+            feeCharged = Number(m.sessionFee) || 0;
+            if (paymentStatus === 'paid' && feeCharged > 0) {
+              m.payments.unshift({ id: 'mp_' + Date.now() + Math.random(), date, amount: feeCharged, type: 'session', note: `حصة: ${topic}` });
+            }
+          }
+        }
+        return {
+          memberId: m.id, memberName: m.name, parentPhone: m.parentPhone,
+          status: rec.status, performance: rec.perf, homework: rec.hw,
+          quizScore: rec.quizScore !== '' ? Number(rec.quizScore) : null, quizMax: 20,
+          paymentStatus, feeCharged, sessionNumInPkg
+        };
+      });
+
+      const sObj = { id: 'gsc_' + Date.now(), status: 'completed', date, topic, sharedHomework, records };
+      grp.sessions.unshift(sObj);
+      saveState();
+      grpForm.attendance = {};
+      document.getElementById('grpLogHomework').value = '';
+      showToast('تم حفظ حصة المجموعة بنجاح ✅');
+      renderAll();
+      openGroupReportsModal(grp, sObj);
+    }
+
+    function openGroupReportsModal(grp, sObj) {
+      const items = (sObj.records || []).map(r => {
+        const m = (grp.members || []).find(x => x.id === r.memberId);
+        let msg = '';
+        let badge = 'حاضر ✅';
+        if (r.status === 'absent') {
+          badge = 'غائب ✕';
+          msg = `السلام عليكم ورحمة الله وبركاته 🌹\n⚠️ *تنبيه غياب عن حصة اليوم*\n👤 الطالب: ${r.memberName}\n📅 التاريخ: ${formatDateArabic(sObj.date)}\n📖 الدرس المشروح: ${sObj.topic}\n${sObj.sharedHomework ? '📚 الواجب: ' + sObj.sharedHomework + '\n' : ''}\nلم يتم خصم الحصة. نرجو أن يكون المانع خيراً.\n— ${state.teacherName}`;
+        } else if (r.status === 'postponed') {
+          badge = 'مؤجل ⏳';
+          msg = buildPostponeMessage(r.memberName, sObj.date, 'ظرف للطالب', '');
+        } else {
+          msg = buildSessionReportMessage({
+            studentName: r.memberName, grade: grp.grade, subject: grp.subject,
+            date: sObj.date, topic: sObj.topic, performance: r.performance, homework: r.homework,
+            quizScore: r.quizScore, quizMax: r.quizMax, notes: sObj.sharedHomework,
+            paymentMode: m ? m.paymentMode : 'package', paymentStatus: r.paymentStatus, feeCharged: r.feeCharged,
+            sessionNum: r.sessionNumInPkg, packageSize: m ? m.packageSize : 8,
+            totalDues: m ? getMemberUnpaidDues(grp, m.id) : 0
+          });
+        }
+        return { name: r.memberName, phone: r.parentPhone, badge, message: msg };
+      });
+      openReportsModal(`تقارير أولياء أمور: ${grp.name}`, items);
+    }
+
+    function renderGrpMembers(grp) {
+      const c = document.getElementById('grpMembersContainer');
+      c.innerHTML = '';
+      (grp.members || []).forEach(m => {
+        const dues = getMemberUnpaidDues(grp, m.id);
+        const pkgState = getPackageFinancialState(m);
+        const isPostpaid = (m.packageTiming || 'postpaid') === 'postpaid';
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-navy-900">${escapeHtml(m.name)}</h4>
+              <p class="text-xs text-slate-500" dir="ltr">${escapeHtml(m.parentPhone || 'بدون رقم')}</p>
+            </div>
+            ${m.paymentMode === 'package'
+              ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${pkgState==='due'?'bg-rose-100 text-rose-700':pkgState==='ongoing'?'bg-amber-50 text-amber-800':'bg-emerald-50 text-emerald-700'}">${m.sessionsUsed}/${m.packageSize} ${pkgState==='due'?'• مستحق':pkgState==='ongoing'?'• جارية':'• مقدم ✓'}</span>`
+              : `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${dues > 0 ? 'bg-rose-100 text-rose-700' : 'bg-emerald-50 text-emerald-700'}">${dues > 0 ? 'مستحق ' + dues + ' ج.م' : 'بالحصة ✓'}</span>`
+            }
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${m.paymentMode === 'package'
+              ? (!isPostpaid && !m.packagePaid
+                  ? `<button onclick="confirmPrepaidReceived('member','${m.id}','${grp.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">💵 استلام المقدم (${m.packageFee} ج.م)</button>`
+                  : `<button onclick="openRenewModal('member','${m.id}','${grp.id}')" class="px-3 py-1.5 rounded-xl ${pkgState==='due'?'bg-rose-600 text-white':'bg-emerald-50 text-emerald-700'} text-xs font-extrabold">💵 تحصيل وبدء باقة (${m.packageFee} ج.م)</button>`)
+              : (dues > 0 ? `<button onclick="collectMemberDues('${grp.id}','${m.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">💵 تحصيل المستحقات (${dues} ج.م)</button>` : '')
+            }
+            <button onclick="openMemberModal(true,'${m.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">✏️ تعديل</button>
+          </div>
+        `;
+        c.appendChild(card);
+      });
+    }
+
+    function collectMemberDues(grpId, memberId) {
+      const grp = state.groups.find(g => g.id === grpId);
+      if (!grp) return;
+      const m = grp.members.find(x => x.id === memberId);
+      const dues = getMemberUnpaidDues(grp, memberId);
+      if (!m || dues <= 0) return;
+      (grp.sessions || []).forEach(s => {
+        if (s.status === 'completed') {
+          (s.records || []).forEach(r => {
+            if (r.memberId === memberId && r.status === 'present' && r.paymentStatus === 'unpaid') r.paymentStatus = 'paid';
+          });
+        }
+      });
+      m.payments.unshift({ id: 'mp_' + Date.now(), date: new Date().toISOString().split('T')[0], amount: dues, type: 'dues', note: 'تحصيل مستحقات متأخرة' });
+      saveState();
+      renderAll();
+      showToast(`تم تحصيل ${dues} ج.م من ${m.name} ✅`);
+    }
+
+    function renderGrpHistory(grp) {
+      const c = document.getElementById('grpHistoryList');
+      c.innerHTML = '';
+      (grp.sessions || []).forEach(s => {
+        const isPost = s.status === 'postponed';
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-2xl p-4 shadow-sm border space-y-2 ${isPost ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200/80'}`;
+        if (isPost) {
+          card.innerHTML = `
+            <div class="flex justify-between items-center">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${s.makeupDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${s.makeupDone ? 'تم التعويض ✓' : '⏳ حصة مؤجلة'} • ${formatDateArabic(s.date)}</span>
+              <span class="text-xs font-bold text-slate-500">${escapeHtml(s.postponeReason)}</span>
+            </div>
+            ${s.makeupDate ? `<p class="text-xs font-bold text-amber-800">موعد التعويض: ${escapeHtml(s.makeupDate)}</p>` : ''}
+            <div class="flex justify-between pt-2 border-t border-amber-200/60">
+              ${!s.makeupDone ? `<button onclick="markMakeupDone('group','${grp.id}','${s.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">تأكيد التعويض ✓</button>` : '<span></span>'}
+              <button onclick="deleteGroupSession('${s.id}')" class="text-xs font-bold text-rose-500">حذف</button>
+            </div>
+          `;
+        } else {
+          const pres = (s.records || []).filter(r => r.status === 'present').length;
+          card.innerHTML = `
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-extrabold text-navy-900">📅 ${formatDateArabic(s.date)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-extrabold">حضور: ${pres}/${(s.records || []).length}</span>
+            </div>
+            <p class="text-sm font-extrabold text-navy-900">${escapeHtml(s.topic)}</p>
+            <div class="flex justify-between pt-2 border-t border-slate-100">
+              <button onclick="reopenGroupReports('${s.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-extrabold">📲 تقارير أولياء الأمور</button>
+              <button onclick="deleteGroupSession('${s.id}')" class="text-xs font-bold text-rose-500">حذف</button>
+            </div>
+          `;
+        }
+        c.appendChild(card);
+      });
+    }
+
+    function reopenGroupReports(sessId) {
+      const grp = getActiveGroup();
+      const s = grp.sessions.find(x => x.id === sessId);
+      if (s) openGroupReportsModal(grp, s);
+    }
+
+    function deleteGroupSession(sessId) {
+      openConfirmModal('حذف حصة المجموعة', 'هل تريد حذف هذه الحصة من السجل؟', () => {
+        const grp = getActiveGroup();
+        grp.sessions = grp.sessions.filter(x => x.id !== sessId);
+        saveState();
+        renderAll();
+      });
+    }
+
+    /**
+     * ==================== TAB 4: SCHEDULE & POSTPONED ====================
+     */
+    function renderScheduleTab() {
+      const postList = getAllPostponedActive();
+      document.getElementById('postponedBadgeCount').textContent = postList.length;
+      const pEl = document.getElementById('postponedTrackerList');
+      pEl.innerHTML = '';
+
+      if (postList.length === 0) {
+        pEl.innerHTML = '<p class="text-xs font-bold text-emerald-600 bg-emerald-50 p-4 rounded-xl text-center">لا توجد حصص مؤجلة في انتظار التعويض حالياً ✓</p>';
+      } else {
+        postList.forEach(p => {
+          const div = document.createElement('div');
+          div.className = 'p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          div.innerHTML = `
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-200 text-amber-900">${p.type === 'private' ? 'برايفيت' : 'مجموعة'}</span>
+                <h4 class="text-sm font-extrabold text-navy-900">${escapeHtml(p.ownerName)}</h4>
+              </div>
+              <p class="text-xs text-slate-600 font-semibold mt-1">📅 التاريخ الأصلي: ${formatDateArabic(p.session.date)} • السبب: ${escapeHtml(p.session.postponeReason)}</p>
+              ${p.session.makeupDate ? `<p class="text-xs font-extrabold text-amber-800 mt-0.5">🔄 موعد التعويض المقترح: ${escapeHtml(p.session.makeupDate)}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="markMakeupDone('${p.type}','${p.ownerId}','${p.session.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">تأكيد التعويض ✓</button>
+            </div>
+          `;
+          pEl.appendChild(div);
+        });
+      }
+
+      const wEl = document.getElementById('weeklyScheduleList');
+      wEl.innerHTML = '';
+      const allSched = [
+        ...state.students.map(s => ({ type: 'private', id: s.id, name: s.name, grade: s.grade, subject: s.subject, schedule: s.schedule || 'غير محدد' })),
+        ...state.groups.map(g => ({ type: 'group', id: g.id, name: g.name, grade: g.grade, subject: g.subject, schedule: g.schedule || 'غير محدد' }))
+      ];
+      allSched.forEach(item => {
+        const div = document.createElement('div');
+        div.onclick = () => {
+          if (item.type === 'private') { state.activeTab = 'private'; state.activeStudentId = item.id; }
+          else { state.activeTab = 'groups'; state.activeGroupId = item.id; }
+          renderAll();
+        };
+        div.className = 'p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-navy-700 transition cursor-pointer flex items-center justify-between gap-2';
+        div.innerHTML = `
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold ${item.type==='private'?'bg-navy-100 text-navy-900':'bg-amber-100 text-amber-800'}">${item.type==='private'?'فردي':'مجموعة'}</span>
+              <h4 class="text-xs font-extrabold text-navy-900">${escapeHtml(item.name)}</h4>
+            </div>
+            <p class="text-[11px] text-slate-500 font-semibold mt-0.5">${escapeHtml(item.grade)} • ${escapeHtml(item.subject)}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-extrabold text-navy-900 shrink-0">🗓️ ${escapeHtml(item.schedule)}</span>
+        `;
+        wEl.appendChild(div);
+      });
+    }
+
+    function markMakeupDone(type, ownerId, sessionId) {
+      if (type === 'private') {
+        const stu = state.students.find(s => s.id === ownerId);
+        const s = stu && stu.sessions.find(x => x.id === sessionId);
+        if (s) s.makeupDone = true;
+      } else {
+        const grp = state.groups.find(g => g.id === ownerId);
+        const s = grp && grp.sessions.find(x => x.id === sessionId);
+        if (s) s.makeupDone = true;
+      }
+      saveState();
+      renderAll();
+      showToast('تم تأكيد تعويض الحصة المؤجلة ✅');
+    }
+
+    /**
+     * ==================== SHARED CURRICULUM ENGINE ====================
+     */
+    function getActiveCurriculumOwner() {
+      return state.activeTab === 'private' ? getActiveStudent() : getActiveGroup();
+    }
+
+    function populateLessonSelect(selectId, curriculum) {
+      const sel = document.getElementById(selectId);
+      sel.innerHTML = '';
+      let firstUn = null;
+      (curriculum || []).forEach(u => {
+        const og = document.createElement('optgroup');
+        og.label = u.title;
+        (u.lessons || []).forEach(l => {
+          if (!l.completed && !firstUn) firstUn = l.id;
+          const opt = document.createElement('option');
+          opt.value = l.id;
+          opt.textContent = `${l.completed ? '✓ ' : ''}${l.title}`;
+          og.appendChild(opt);
+        });
+        sel.appendChild(og);
+      });
+      if (firstUn) sel.value = firstUn;
+    }
+
+    function renderCurriculumInto(containerId, curriculum) {
+      const c = document.getElementById(containerId);
+      const flat = getAllLessonsFlat(curriculum);
+      const done = flat.filter(l => l.completed).length;
+      const pct = flat.length ? Math.round((done / flat.length) * 100) : 0;
+
+      let html = `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-3">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-extrabold text-navy-900">تقدم المنهج (${done}/${flat.length} حصة)</h3>
+            <span class="text-base font-black text-navy-900">${pct}%</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-l from-amber-500 to-navy-900 rounded-full" style="width:${pct}%"></div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="openUnitModal()" class="px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs font-extrabold">+ وحدة جديدة</button>
+            <button onclick="openCopyPlanModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">📋 نسخ خطة</button>
+          </div>
+        </div>
+      `;
+
+      (curriculum || []).forEach((u, idx) => {
+        const isOpen = state.openUnits[u.id] !== undefined ? state.openUnits[u.id] : (idx === 0);
+        html += `
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="px-4 py-3 flex items-center justify-between gap-2">
+              <button onclick="state.openUnits['${u.id}']=!${isOpen}; renderAll();" class="flex-1 text-right flex items-center gap-2">
+                <span class="text-xs text-slate-400">${isOpen ? '▼' : '◀'}</span>
+                <span class="text-sm font-extrabold text-navy-900">${escapeHtml(u.title)}</span>
+              </button>
+              <div class="flex items-center gap-1">
+                <button onclick="openLessonModal('${u.id}')" class="px-2 py-1 rounded-lg bg-navy-50 text-navy-900 text-[11px] font-extrabold">+ درس</button>
+                <button onclick="openUnitModal('${u.id}')" class="p-1 text-xs">✏️</button>
+                <button onclick="confirmDeleteUnit('${u.id}')" class="p-1 text-xs">🗑️</button>
+              </div>
+            </div>
+            ${isOpen ? `
+              <div class="border-t border-slate-100 divide-y divide-slate-100">
+                ${(u.lessons || []).map(l => `
+                  <div class="flex items-center justify-between px-4 py-2.5 ${l.completed ? 'bg-emerald-50/30' : ''}">
+                    <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+                      <input type="checkbox" ${l.completed ? 'checked' : ''} onchange="toggleLessonDone('${u.id}','${l.id}')" class="w-4 h-4 rounded text-emerald-600" />
+                      <span class="text-xs font-bold ${l.completed ? 'line-through text-slate-400' : 'text-slate-700'}">${escapeHtml(l.title)}</span>
+                    </label>
+                    <button onclick="deleteLesson('${u.id}','${l.id}')" class="text-xs text-slate-400 hover:text-rose-600 px-1">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      c.innerHTML = html;
+    }
+
+    function toggleLessonDone(uid, lid) {
+      const owner = getActiveCurriculumOwner();
+      const u = owner.curriculum.find(x => x.id === uid);
+      const l = u && u.lessons.find(x => x.id === lid);
+      if (l) { l.completed = !l.completed; saveState(); renderAll(); }
+    }
+
+    function openUnitModal(editUid = '') {
+      const owner = getActiveCurriculumOwner();
+      const u = editUid ? owner.curriculum.find(x => x.id === editUid) : null;
+      document.getElementById('currModalType').value = 'unit';
+      document.getElementById('currModalUnitId').value = editUid;
+      document.getElementById('currModalTitle').textContent = u ? 'تعديل الوحدة' : 'إضافة وحدة جديدة';
+      document.getElementById('currModalInput').value = u ? u.title : '';
+      openModal('currItemModal');
+    }
+
+    function openLessonModal(uid) {
+      document.getElementById('currModalType').value = 'lesson';
+      document.getElementById('currModalUnitId').value = uid;
+      document.getElementById('currModalTitle').textContent = 'إضافة درس جديد';
+      document.getElementById('currModalInput').value = '';
+      openModal('currItemModal');
+    }
+
+    function saveCurriculumItem() {
+      const owner = getActiveCurriculumOwner();
+      const type = document.getElementById('currModalType').value;
+      const uid = document.getElementById('currModalUnitId').value;
+      const val = document.getElementById('currModalInput').value.trim();
+      if (!val) return;
+      if (type === 'unit') {
+        if (uid) { const u = owner.curriculum.find(x => x.id === uid); if (u) u.title = val; }
+        else { const id = 'u_' + Date.now(); owner.curriculum.push({ id, title: val, lessons: [] }); state.openUnits[id] = true; }
+      } else {
+        const u = owner.curriculum.find(x => x.id === uid);
+        if (u) { u.lessons.push({ id: 'l_' + Date.now(), title: val, completed: false }); state.openUnits[uid] = true; }
+      }
+      saveState(); closeModal('currItemModal'); renderAll();
+    }
+
+    function confirmDeleteUnit(uid) {
+      openConfirmModal('حذف الوحدة', 'حذف هذه الوحدة بجميع دروسها؟', () => {
+        const owner = getActiveCurriculumOwner();
+        owner.curriculum = owner.curriculum.filter(u => u.id !== uid);
+        saveState(); renderAll();
+      });
+    }
+
+    function deleteLesson(uid, lid) {
+      const owner = getActiveCurriculumOwner();
+      const u = owner.curriculum.find(x => x.id === uid);
+      if (u) { u.lessons = u.lessons.filter(l => l.id !== lid); saveState(); renderAll(); }
+    }
+
+    function openCopyPlanModal() {
+      const cur = getActiveCurriculumOwner();
+      const list = document.getElementById('copyPlanList');
+      list.innerHTML = '';
+      const sources = [
+        ...state.students.filter(s => s.id !== cur.id).map(s => ({ label: `👤 ${s.name} (${s.grade})`, curr: s.curriculum })),
+        ...state.groups.filter(g => g.id !== cur.id).map(g => ({ label: `👥 ${g.name} (${g.grade})`, curr: g.curriculum }))
+      ];
+      sources.forEach(src => {
+        const btn = document.createElement('button');
+        btn.onclick = () => {
+          const ts = Date.now();
+          cur.curriculum = (src.curr || []).map((u, ui) => ({
+            id: `cu_${ts}_${ui}`, title: u.title,
+            lessons: (u.lessons || []).map((l, li) => ({ id: `cl_${ts}_${ui}_${li}`, title: l.title, completed: false }))
+          }));
+          saveState(); closeModal('copyPlanModal'); renderAll(); showToast('تم نسخ خطة المنهج ✅');
+        };
+        btn.className = 'w-full p-3 rounded-xl border border-slate-200 hover:border-navy-900 text-right text-xs font-extrabold';
+        btn.textContent = src.label;
+        list.appendChild(btn);
+      });
+      openModal('copyPlanModal');
+    }
+
+    /**
+     * ==================== VIP WHATSAPP MESSAGES ====================
+     */
+    function buildSessionReportMessage(d) {
+      let msg = `السلام عليكم ورحمة الله وبركاته، تحياتي لحضرتك 🌹\n\n`;
+      msg += `📋 *تقرير متابعة حصة: ${d.studentName}*\n`;
+      msg += `🎓 ${d.grade} | ${d.subject}\n`;
+      msg += `📅 التاريخ: ${formatDateArabic(d.date)}\n`;
+      msg += `📖 الدرس: ${d.topic}\n`;
+      msg += `⭐ الأداء في الحصة: ${d.performance}\n`;
+      msg += `📝 الواجب: ${d.homework}\n`;
+      if (d.quizScore !== null && d.quizScore !== '') msg += `🎯 درجة الكويز: ${d.quizScore} من ${d.quizMax}\n`;
+      if (d.notes) msg += `📚 الواجب المطلوب / ملاحظات: ${d.notes}\n`;
+
+      if (d.paymentMode === 'package') {
+        const rem = Math.max(0, d.packageSize - (d.sessionNum || 0));
+        msg += `\n📌 الباقة: الحصة (${d.sessionNum}) من (${d.packageSize}) • المتبقي: ${rem} حصص\n`;
+      } else {
+        msg += `\n💳 حالة الدفع: ${d.paymentStatus === 'paid' ? 'تم الدفع في الحصة ✅' : `آجل (${d.feeCharged} ج.م)`}`;
+        if (d.totalDues > 0) msg += ` • إجمالي المستحقات: ${d.totalDues} ج.م`;
+        msg += `\n`;
+      }
+      msg += `\nمع خالص تمنياتي بالتفوق الدائم 🎓`;
+      if (state.teacherName) msg += `\n— ${state.teacherName}`;
+      return msg;
+    }
+
+    function buildPostponeMessage(name, date, reason, makeupDate) {
+      let msg = `السلام عليكم ورحمة الله وبركاته 🌹\n\n`;
+      msg += `⏳ *إشعار تأجيل حصة*\n`;
+      msg += `👤 الطالب: ${name}\n`;
+      msg += `📅 موعد الحصة الأصلي: ${formatDateArabic(date)}\n`;
+      msg += `📌 السبب: ${reason}\n`;
+      if (makeupDate) msg += `🔄 موعد التعويض المقترح: ${makeupDate}\n`;
+      msg += `\nعلماً بأن الحصة المؤجلة لا تُخصم من الرصيد.\n`;
+      if (state.teacherName) msg += `— ${state.teacherName}`;
+      return msg;
+    }
+
+    function buildMonthlySummaryMessage(d) {
+      let msg = `السلام عليكم ورحمة الله وبركاته 🌹\n\n`;
+      msg += `📊 *التقرير الشهري الشامل: ${d.name}*\n`;
+      msg += `🎓 ${d.grade} | ${d.subject}\n\n`;
+      msg += `✅ الحصص المنجزة: ${d.attended} حصة\n`;
+      if (d.postponed > 0) msg += `⏳ الحصص المؤجلة: ${d.postponed}\n`;
+      if (d.avgQuiz !== null) msg += `🎯 متوسط درجات الكويزات: ${d.avgQuiz}%\n`;
+      msg += `📚 إنجاز المنهج: ${d.currPct}% (${d.currDone} من ${d.currTotal} حصة)\n`;
+      if (d.paymentMode === 'package') {
+        msg += `💳 الباقة الحالية: ${d.sessionsUsed} من ${d.packageSize} حصص\n`;
+      } else {
+        msg += `💳 الموقف المالي: ${d.dues > 0 ? `مستحقات متأخرة ${d.dues} ج.م` : 'خالص بدون متأخرات ✓'}\n`;
+      }
+      msg += `\nمع خالص التمنيات بمزيد من التفوق والنجاح 🎓`;
+      if (state.teacherName) msg += `\n— ${state.teacherName}`;
+      return msg;
+    }
+
+    function openReportsModal(title, items) {
+      document.getElementById('reportsModalTitle').textContent = title;
+      const body = document.getElementById('reportsModalBody');
+      body.innerHTML = '';
+      items.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3';
+        div.innerHTML = `
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-navy-900">${escapeHtml(item.name)}</h4>
+            <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold">${item.badge || ''}</span>
+          </div>
+          <div class="bg-[#E7FFDB] border border-emerald-200 rounded-xl p-3 text-xs text-slate-800 whitespace-pre-line leading-relaxed font-medium">${escapeHtml(item.message)}</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="rSend_${idx}" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">📲 إرسال واتساب</button>
+            <button id="rCopy_${idx}" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">📋 نسخ الرسالة</button>
+          </div>
+        `;
+        body.appendChild(div);
+        div.querySelector(`#rSend_${idx}`).onclick = () => openWhatsAppUrl(item.phone, item.message);
+        div.querySelector(`#rCopy_${idx}`).onclick = () => copyTextToClipboard(item.message);
+      });
+      openModal('reportsModal');
+    }
+
+    /**
+     * ==================== CRUD MODALS ====================
+     */
+    function openQuickAddMenu() { openModal('quickAddModal'); }
+
+    function openStudentModal(isEdit) {
+      const del = document.getElementById('deleteStuBtn');
+      if (isEdit) {
+        const s = getActiveStudent();
+        if (!s) return;
+        document.getElementById('stuModalTitle').textContent = 'تعديل بيانات الطالب';
+        document.getElementById('editStuId').value = s.id;
+        document.getElementById('mStuName').value = s.name;
+        document.getElementById('mStuGrade').value = s.grade;
+        document.getElementById('mStuSubject').value = s.subject;
+        document.getElementById('mStuPhone').value = s.parentPhone || '';
+        document.getElementById('mStuSchedule').value = s.schedule || '';
+        document.getElementById('mStuPayMode').value = s.paymentMode;
+        document.getElementById('mStuPkgTiming').value = s.packageTiming || 'postpaid';
+        document.getElementById('mStuPkgSize').value = s.packageSize;
+        document.getElementById('mStuPkgFee').value = s.packageFee;
+        document.getElementById('mStuSessionFee').value = s.sessionFee;
+        del.classList.remove('hidden');
+      } else {
+        document.getElementById('stuModalTitle').textContent = 'إضافة طالب برايفيت فردي';
+        document.getElementById('editStuId').value = '';
+        document.getElementById('mStuName').value = '';
+        document.getElementById('mStuGrade').value = 'رابعة ابتدائي';
+        autoSelectSubject('mStuGrade', 'mStuSubject');
+        document.getElementById('mStuPhone').value = '';
+        document.getElementById('mStuSchedule').value = '';
+        document.getElementById('mStuPayMode').value = 'package';
+        document.getElementById('mStuPkgTiming').value = 'postpaid';
+        document.getElementById('mStuPrepaidNow').checked = false;
+        document.getElementById('mStuPkgSize').value = '8';
+        document.getElementById('mStuPkgFee').value = '1000';
+        document.getElementById('mStuSessionFee').value = '150';
+        del.classList.add('hidden');
+      }
+      togglePayModeFields('mStu');
+      openModal('studentModal');
+    }
+
+    function savePrivateStudent() {
+      const id = document.getElementById('editStuId').value;
+      const name = document.getElementById('mStuName').value.trim();
+      if (!name) { showToast('يرجى كتابة اسم الطالب', '⚠️'); return; }
+      const pkgTiming = document.getElementById('mStuPkgTiming').value;
+      const prepaidNow = document.getElementById('mStuPrepaidNow').checked;
+      const data = {
+        name,
+        grade: document.getElementById('mStuGrade').value,
+        subject: document.getElementById('mStuSubject').value,
+        parentPhone: document.getElementById('mStuPhone').value.trim(),
+        schedule: document.getElementById('mStuSchedule').value.trim(),
+        paymentMode: document.getElementById('mStuPayMode').value,
+        packageTiming: pkgTiming,
+        packageSize: Math.max(1, Number(document.getElementById('mStuPkgSize').value) || 8),
+        packageFee: Math.max(0, Number(document.getElementById('mStuPkgFee').value) || 0),
+        sessionFee: Math.max(0, Number(document.getElementById('mStuSessionFee').value) || 0)
+      };
+
+      if (id) {
+        const s = state.students.find(x => x.id === id);
+        if (s) Object.assign(s, data);
+      } else {
+        const isBac = data.grade === 'تانية ثانوي (بكالوريا)' && data.subject === 'تاريخ وطني';
+        const isPrepaidPaidNow = data.paymentMode === 'package' && pkgTiming === 'prepaid' && prepaidNow && data.packageFee > 0;
+        const newS = {
+          id: 'stu_' + Date.now(), ...data, sessionsUsed: 0,
+          packagePaid: isPrepaidPaidNow,
+          curriculum: isBac ? getBac2HistoryPlan(0) : getStarterPlan(0),
+          sessions: [],
+          payments: isPrepaidPaidNow
+            ? [{ id: 'p_' + Date.now(), date: new Date().toISOString().split('T')[0], amount: data.packageFee, type: 'package', note: `مقدم باقة (${data.packageSize} حصص)` }]
+            : []
+        };
+        state.students.push(newS);
+        state.activeTab = 'private';
+        state.activeStudentId = newS.id;
+      }
+      saveState(); closeModal('studentModal'); renderAll(); showToast('تم حفظ بيانات الطالب ✅');
+    }
+
+    function confirmDeleteStudent() {
+      const s = getActiveStudent();
+      closeModal('studentModal');
+      openConfirmModal('حذف الطالب', `هل أنت متأكد من حذف "${s.name}"؟`, () => {
+        state.students = state.students.filter(x => x.id !== s.id);
+        state.activeStudentId = null;
+        saveState(); renderAll(); showToast('تم حذف الطالب');
+      });
+    }
+
+    function openGroupModal(isEdit) {
+      const del = document.getElementById('deleteGrpBtn');
+      if (isEdit) {
+        const g = getActiveGroup();
+        if (!g) return;
+        document.getElementById('grpModalTitle').textContent = 'تعديل المجموعة';
+        document.getElementById('editGrpId').value = g.id;
+        document.getElementById('mGrpName').value = g.name;
+        document.getElementById('mGrpGrade').value = g.grade;
+        document.getElementById('mGrpSubject').value = g.subject;
+        document.getElementById('mGrpSchedule').value = g.schedule || '';
+        del.classList.remove('hidden');
+      } else {
+        document.getElementById('grpModalTitle').textContent = 'إضافة مجموعة صغيرة';
+        document.getElementById('editGrpId').value = '';
+        document.getElementById('mGrpName').value = '';
+        document.getElementById('mGrpGrade').value = 'تالتة إعدادي';
+        autoSelectSubject('mGrpGrade', 'mGrpSubject');
+        document.getElementById('mGrpSchedule').value = '';
+        del.classList.add('hidden');
+      }
+      openModal('groupModal');
+    }
+
+    function saveGroup() {
+      const id = document.getElementById('editGrpId').value;
+      const name = document.getElementById('mGrpName').value.trim();
+      if (!name) { showToast('يرجى كتابة اسم المجموعة', '⚠️'); return; }
+      const data = {
+        name,
+        grade: document.getElementById('mGrpGrade').value,
+        subject: document.getElementById('mGrpSubject').value,
+        schedule: document.getElementById('mGrpSchedule').value.trim()
+      };
+      if (id) {
+        const g = state.groups.find(x => x.id === id);
+        if (g) Object.assign(g, data);
+      } else {
+        const isBac = data.grade === 'تانية ثانوي (بكالوريا)' && data.subject === 'تاريخ وطني';
+        const newG = { id: 'grp_' + Date.now(), ...data, curriculum: isBac ? getBac2HistoryPlan(0) : getStarterPlan(0), members: [], sessions: [] };
+        state.groups.push(newG);
+        state.activeTab = 'groups';
+        state.activeGroupId = newG.id;
+        state.groupSubTab = 'members';
+      }
+      saveState(); closeModal('groupModal'); renderAll(); showToast('تم حفظ المجموعة ✅');
+    }
+
+    function confirmDeleteGroup() {
+      const g = getActiveGroup();
+      closeModal('groupModal');
+      openConfirmModal('حذف المجموعة', `حذف "${g.name}" نهائياً؟`, () => {
+        state.groups = state.groups.filter(x => x.id !== g.id);
+        state.activeGroupId = null;
+        saveState(); renderAll(); showToast('تم حذف المجموعة');
+      });
+    }
+
+    function openMemberModal(isEdit, memId = '') {
+      const grp = getActiveGroup();
+      const del = document.getElementById('deleteMemBtn');
+      if (isEdit && memId) {
+        const m = grp.members.find(x => x.id === memId);
+        if (!m) return;
+        document.getElementById('memberModalTitle').textContent = 'تعديل بيانات الطالب';
+        document.getElementById('editMemId').value = m.id;
+        document.getElementById('mMemName').value = m.name;
+        document.getElementById('mMemPhone').value = m.parentPhone || '';
+        document.getElementById('mMemPayMode').value = m.paymentMode;
+        document.getElementById('mMemPkgTiming').value = m.packageTiming || 'postpaid';
+        document.getElementById('mMemPkgSize').value = m.packageSize;
+        document.getElementById('mMemPkgFee').value = m.packageFee;
+        document.getElementById('mMemSessionFee').value = m.sessionFee;
+        del.classList.remove('hidden');
+      } else {
+        document.getElementById('memberModalTitle').textContent = 'إضافة طالب للمجموعة';
+        document.getElementById('editMemId').value = '';
+        document.getElementById('mMemName').value = '';
+        document.getElementById('mMemPhone').value = '';
+        document.getElementById('mMemPayMode').value = 'package';
+        document.getElementById('mMemPkgTiming').value = 'postpaid';
+        document.getElementById('mMemPrepaidNow').checked = false;
+        document.getElementById('mMemPkgSize').value = '8';
+        document.getElementById('mMemPkgFee').value = '600';
+        document.getElementById('mMemSessionFee').value = '100';
+        del.classList.add('hidden');
+      }
+      togglePayModeFields('mMem');
+      openModal('memberModal');
+    }
+
+    function saveGroupMember() {
+      const grp = getActiveGroup();
+      const id = document.getElementById('editMemId').value;
+      const name = document.getElementById('mMemName').value.trim();
+      if (!name) return;
+      const pkgTiming = document.getElementById('mMemPkgTiming').value;
+      const prepaidNow = document.getElementById('mMemPrepaidNow').checked;
+      const data = {
+        name,
+        parentPhone: document.getElementById('mMemPhone').value.trim(),
+        paymentMode: document.getElementById('mMemPayMode').value,
+        packageTiming: pkgTiming,
+        packageSize: Math.max(1, Number(document.getElementById('mMemPkgSize').value) || 8),
+        packageFee: Math.max(0, Number(document.getElementById('mMemPkgFee').value) || 0),
+        sessionFee: Math.max(0, Number(document.getElementById('mMemSessionFee').value) || 0)
+      };
+      if (id) {
+        const m = grp.members.find(x => x.id === id);
+        if (m) Object.assign(m, data);
+      } else {
+        const isPrepaidPaidNow = data.paymentMode === 'package' && pkgTiming === 'prepaid' && prepaidNow && data.packageFee > 0;
+        grp.members.push({
+          id: 'mem_' + Date.now(), ...data, sessionsUsed: 0,
+          packagePaid: isPrepaidPaidNow,
+          payments: isPrepaidPaidNow
+            ? [{ id: 'mp_' + Date.now(), date: new Date().toISOString().split('T')[0], amount: data.packageFee, type: 'package', note: `مقدم باقة (${data.packageSize} حصص)` }]
+            : []
+        });
+      }
+      saveState(); closeModal('memberModal'); renderAll(); showToast('تم حفظ الطالب في المجموعة ✅');
+    }
+
+    function confirmPrepaidReceived(type, targetId, grpId = '') {
+      const today = new Date().toISOString().split('T')[0];
+      if (type === 'private') {
+        const s = state.students.find(x => x.id === targetId);
+        if (!s) return;
+        s.packagePaid = true;
+        s.payments.unshift({ id: 'p_' + Date.now(), date: today, amount: s.packageFee, type: 'package', note: `استلام مقدم باقة (${s.packageSize} حصص)` });
+      } else {
+        const g = state.groups.find(x => x.id === grpId);
+        const m = g && g.members.find(x => x.id === targetId);
+        if (!m) return;
+        m.packagePaid = true;
+        m.payments.unshift({ id: 'mp_' + Date.now(), date: today, amount: m.packageFee, type: 'package', note: `استلام مقدم باقة (${m.packageSize} حصص)` });
+      }
+      saveState(); renderAll(); showToast('تم تأكيد استلام مقدم الباقة ✅');
+    }
+
+    function confirmDeleteMember() {
+      const grp = getActiveGroup();
+      const id = document.getElementById('editMemId').value;
+      closeModal('memberModal');
+      openConfirmModal('إزالة الطالب', 'إزالة الطالب من المجموعة؟', () => {
+        grp.members = grp.members.filter(x => x.id !== id);
+        saveState(); renderAll();
+      });
+    }
+
+    function openRenewModal(type, targetId, grpId = '') {
+      document.getElementById('renewTargetType').value = type;
+      document.getElementById('renewTargetId').value = targetId;
+      document.getElementById('renewGroupId').value = grpId;
+      document.getElementById('renewDate').value = new Date().toISOString().split('T')[0];
+
+      if (type === 'private') {
+        const s = state.students.find(x => x.id === targetId);
+        document.getElementById('renewAmount').value = s.packageFee;
+        document.getElementById('renewSize').value = s.packageSize;
+      } else {
+        const g = state.groups.find(x => x.id === grpId);
+        const m = g.members.find(x => x.id === targetId);
+        document.getElementById('renewAmount').value = m.packageFee;
+        document.getElementById('renewSize').value = m.packageSize;
+      }
+      openModal('renewModal');
+    }
+
+    function executeRenewPackage() {
+      const type = document.getElementById('renewTargetType').value;
+      const targetId = document.getElementById('renewTargetId').value;
+      const grpId = document.getElementById('renewGroupId').value;
+      const amount = Math.max(0, Number(document.getElementById('renewAmount').value) || 0);
+      const size = Math.max(1, Number(document.getElementById('renewSize').value) || 8);
+      const date = document.getElementById('renewDate').value || new Date().toISOString().split('T')[0];
+
+      if (type === 'private') {
+        const s = state.students.find(x => x.id === targetId);
+        s.sessionsUsed = 0; s.packageSize = size; s.packageFee = amount;
+        s.packagePaid = (s.packageTiming === 'prepaid');
+        s.payments.unshift({ id: 'p_' + Date.now(), date, amount, type: 'package', note: `تحصيل باقة (${size} حصص)` });
+      } else {
+        const g = state.groups.find(x => x.id === grpId);
+        const m = g.members.find(x => x.id === targetId);
+        m.sessionsUsed = 0; m.packageSize = size; m.packageFee = amount;
+        m.packagePaid = (m.packageTiming === 'prepaid');
+        m.payments.unshift({ id: 'mp_' + Date.now(), date, amount, type: 'package', note: `تحصيل باقة (${size} حصص)` });
+      }
+      saveState(); closeModal('renewModal'); renderAll(); showToast('تم تحصيل قيمة الباقة وبدء دورة جديدة ✅');
+    }
+
+    /**
+     * ==================== SETTINGS & UTILITIES ====================
+     */
+    function openSettingsModal() {
+      document.getElementById('teacherNameInput').value = state.teacherName || '';
+      openModal('settingsModal');
+    }
+
+    function saveTeacherName() {
+      state.teacherName = document.getElementById('teacherNameInput').value.trim();
+      saveState(); showToast('تم حفظ اسم المعلم ✅');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `rafiq-pro-backup-${new Date().toISOString().split('T')[0]}.json`;
+      a.click(); URL.revokeObjectURL(url); showToast('تم تصدير النسخة الاحتياطية 📥');
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && Array.isArray(parsed.students) && Array.isArray(parsed.groups)) {
+            state = { ...getDefaultState(), ...parsed };
+            saveState(); closeModal('settingsModal'); renderAll(); showToast('تم استيراد البيانات بنجاح ✅');
+          } else showToast('ملف غير صالح', '⚠️');
+        } catch { showToast('خطأ في قراءة الملف', '⚠️'); }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmResetDemo() {
+      closeModal('settingsModal');
+      openConfirmModal('إعادة تعيين البيانات', 'هل تريد استعادة البيانات التجريبية الافتراضية؟', () => {
+        state = getDefaultState(); saveState(); renderAll(); showToast('تمت استعادة البيانات التجريبية');
+      });
+    }
+
+    function renderChips(id, opts, selected, activeCls, cb) {
+      const c = document.getElementById(id);
+      c.innerHTML = '';
+      opts.forEach(o => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.onclick = () => cb(o);
+        b.className = `py-2 px-1.5 rounded-xl text-[11px] font-bold border transition ${selected === o ? activeCls : 'bg-slate-50 text-slate-600 border-slate-200'}`;
+        b.textContent = o; c.appendChild(b);
+      });
+    }
+
+    function openWhatsAppUrl(phone, text) {
+      let clean = (phone || '').replace(/[^\d]/g, '');
+      if (clean.startsWith('01') && clean.length === 11) clean = '2' + clean;
+      window.open(`https://wa.me/${clean}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function copyTextToClipboard(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('تم نسخ الرسالة 📋'); } catch { showToast('تعذر النسخ', '⚠️'); }
+      document.body.removeChild(ta);
+    }
+
+    function openModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); lucide.createIcons(); }
+    function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function openConfirmModal(title, msg, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = msg;
+      document.getElementById('confirmActionBtn').onclick = () => { closeModal('confirmModal'); onOk(); };
+      openModal('confirmModal');
+    }
+
+    let toastTimer;
+    function showToast(msg, icon = '✅') {
+      const t = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      document.getElementById('toastIcon').textContent = icon;
+      t.classList.remove('hidden'); t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2600);
+    }
+
+    function formatDateArabic(str) {
+      if (!str) return '';
+      try { return new Date(str + 'T00:00:00').toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
+      catch { return str; }
+    }
+
+    function escapeHtml(s) {
+      if (!s) return '';
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // ==================== PWA MANIFEST & INSTALL HELPER ====================
+    let deferredInstallPrompt = null;
+    let installBannerDismissed = false;
+
+    function generatePngAppIcon(size) {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const r = size * 0.22;
+
+        // Navy rounded square background
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.lineTo(size - r, 0);
+        ctx.quadraticCurveTo(size, 0, size, r);
+        ctx.lineTo(size, size - r);
+        ctx.quadraticCurveTo(size, size, size - r, size);
+        ctx.lineTo(r, size);
+        ctx.quadraticCurveTo(0, size, 0, size - r);
+        ctx.lineTo(0, r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        // Gold graduation cap top diamond
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.moveTo(size * 0.5, size * 0.24);
+        ctx.lineTo(size * 0.82, size * 0.41);
+        ctx.lineTo(size * 0.5, size * 0.58);
+        ctx.lineTo(size * 0.18, size * 0.41);
+        ctx.closePath();
+        ctx.fill();
+
+        // Gold cap base
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.moveTo(size * 0.30, size * 0.50);
+        ctx.lineTo(size * 0.30, size * 0.67);
+        ctx.quadraticCurveTo(size * 0.50, size * 0.78, size * 0.70, size * 0.67);
+        ctx.lineTo(size * 0.70, size * 0.50);
+        ctx.lineTo(size * 0.50, size * 0.61);
+        ctx.closePath();
+        ctx.fill();
+
+        return canvas.toDataURL('image/png');
+      } catch {
+        return '';
+      }
+    }
+
+    function setupPwaManifest() {
+      try {
+        const png192 = generatePngAppIcon(192);
+        const png512 = generatePngAppIcon(512);
+        if (png192) {
+          const fav = document.getElementById('appFavicon');
+          const apple = document.getElementById('appleTouchIcon');
+          if (fav) { fav.type = 'image/png'; fav.href = png192; }
+          if (apple) apple.href = png192;
+        }
+        const manifest = {
+          name: 'رفيق المعلم PRO',
+          short_name: 'رفيق المعلم',
+          description: 'إدارة دروس البرايفيت والمجموعات الصغيرة ومتابعة المنهج والحسابات',
+          start_url: window.location.href,
+          display: 'standalone',
+          orientation: 'any',
+          background_color: '#f8fafc',
+          theme_color: '#0f172a',
+          dir: 'rtl',
+          lang: 'ar',
+          icons: png192 && png512 ? [
+            { src: png192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: png512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ] : []
+        };
+        const manifestUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+      } catch (e) {
+        console.warn('Manifest setup skipped:', e);
+      }
+    }
+
+    function initInstallBanner() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+      const banner = document.getElementById('pwaInstallBanner');
+      if (banner && !isStandalone && !installBannerDismissed) {
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function dismissInstallBanner() {
+      installBannerDismissed = true;
+      const banner = document.getElementById('pwaInstallBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      initInstallBanner();
+    });
+
+    async function triggerInstallApp() {
+      closeModal('settingsModal');
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const res = await deferredInstallPrompt.userChoice;
+        if (res && res.outcome === 'accepted') {
+          dismissInstallBanner();
+          showToast('تم تثبيت التطبيق على شاشتك 🎉');
+        }
+        deferredInstallPrompt = null;
+        return;
+      }
+      const isLocalFile = window.location.protocol === 'file:' || window.location.protocol === 'content:';
+      const warnEl = document.getElementById('localFileInstallWarn');
+      if (warnEl) warnEl.classList.toggle('hidden', !isLocalFile);
+      openModal('installGuideModal');
+    }
+
+    window.onload = () => {
+      setupPwaManifest();
+      initInstallBanner();
+      populateSelects();
+      renderAll();
+      if (typeof window.initCloudSync === 'function') {
+        window.initCloudSync();
+      }
+    };
+  </script>
+
+  <!-- ==================== CLOUD SYNC MODULE (REAL-TIME) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Personal Firebase Config for standalone PC & Mobile sync (rafiq-pro)
+    const USER_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDPmcnG6kM-CxTInCxl1JgATkHo35jDtno",
+      authDomain: "rafiq-pro.firebaseapp.com",
+      projectId: "rafiq-pro",
+      storageBucket: "rafiq-pro.firebasestorage.app",
+      messagingSenderId: "1008144605797",
+      appId: "1:1008144605797:web:519823c1148986765a1c8c",
+      measurementId: "G-TL9SJY2E6F"
+    };
+
+    const isPreviewEnv = typeof __firebase_config !== 'undefined';
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'rafiq-pro';
+    const firebaseConfig = isPreviewEnv ? JSON.parse(__firebase_config) : USER_FIREBASE_CONFIG;
+
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let unsubscribeSnapshot = null;
+    let lastSyncedJson = '';
+    let authMode = 'login';
+
+    function startUserDataSync(user) {
+      if (!user || !db) return;
+      currentUser = user;
+
+      const userId = user.uid;
+      const uidEl = document.getElementById('cloudUserIdDisplay');
+      if (uidEl) uidEl.textContent = user.email || userId;
+
+      const logoutBtn = document.getElementById('cloudLogoutBtn');
+      if (logoutBtn) logoutBtn.classList.toggle('hidden', isPreviewEnv);
+
+      const stateDocRef = doc(db, 'artifacts', appId, 'users', userId, 'rafiq_data', 'state');
+
+      // Expose real-time save function
+      window.cloudSaveState = async function (stateObj) {
+        if (!currentUser) return;
+        try {
+          window.updateSyncUI('syncing', 'جاري الحفظ...');
+          const serialized = JSON.stringify(stateObj);
+          lastSyncedJson = serialized;
+          await setDoc(stateDocRef, {
+            payload: serialized,
+            updatedAt: Date.now()
+          });
+          window.updateSyncUI('synced', 'محفوظ على السحابة');
+        } catch (err) {
+          console.error('Cloud save failed:', err);
+          window.updateSyncUI('error', 'خطأ في الحفظ');
+        }
+      };
+
+      // Clean up previous listener if any
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+      let initialLoaded = false;
+      unsubscribeSnapshot = onSnapshot(
+        stateDocRef,
+        (snap) => {
+          if (snap.exists() && snap.data().payload) {
+            const payloadStr = snap.data().payload;
+            if (payloadStr === lastSyncedJson && initialLoaded) {
+              window.updateSyncUI('synced', 'محفوظ على السحابة');
+              return;
+            }
+            lastSyncedJson = payloadStr;
+            try {
+              const remoteState = JSON.parse(payloadStr);
+              window.onCloudDataReceived(remoteState, !initialLoaded);
+            } catch (parseErr) {
+              console.error('Failed to parse cloud state:', parseErr);
+            }
+          } else if (!initialLoaded) {
+            window.onCloudReady(true);
+          }
+          initialLoaded = true;
+          window.updateSyncUI('synced', 'متصل بالسحابة');
+        },
+        (err) => {
+          console.error('Cloud snapshot error:', err);
+          window.updateSyncUI('error', 'انقطع الاتصال');
+          if (!initialLoaded) {
+            initialLoaded = true;
+            window.onCloudReady(false);
+          }
+        }
+      );
+    }
+
+    // Auth Modal Controls (Standalone Mode)
+    window.setAuthMode = function (mode) {
+      authMode = mode;
+      const isLogin = mode === 'login';
+      document.getElementById('authTabLogin').className = `py-2 rounded-lg text-xs font-extrabold transition ${isLogin ? 'bg-white text-navy-900 shadow-xs' : 'text-slate-500'}`;
+      document.getElementById('authTabRegister').className = `py-2 rounded-lg text-xs font-extrabold transition ${!isLogin ? 'bg-white text-navy-900 shadow-xs' : 'text-slate-500'}`;
+      document.getElementById('authSubmitBtn').textContent = isLogin ? 'دخول ومزامنة البيانات' : 'إنشاء حساب وبدء المزامنة';
+      document.getElementById('authErrorBox').classList.add('hidden');
+    };
+
+    window.submitCloudAuth = async function () {
+      const email = document.getElementById('authEmailInput').value.trim();
+      const pass = document.getElementById('authPassInput').value;
+      const errBox = document.getElementById('authErrorBox');
+      const btn = document.getElementById('authSubmitBtn');
+
+      errBox.classList.add('hidden');
+      if (!email || pass.length < 6) {
+        errBox.textContent = 'يرجى إدخال بريد إلكتروني صحيح وكلمة مرور لا تقل عن 6 أحرف.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'جاري التحقق...';
+      try {
+        if (authMode === 'register') {
+          await createUserWithEmailAndPassword(auth, email, pass);
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+        }
+        document.getElementById('authPassInput').value = '';
+      } catch (err) {
+        console.error('Auth error:', err);
+        let msg = 'حدث خطأ أثناء تسجيل الدخول. تأكد من البيانات وحاول مرة أخرى.';
+        if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+          msg = 'البريد الإلكتروني أو كلمة المرور غير صحيحة (لو أول مرة، اختر "حساب جديد").';
+        } else if (err.code === 'auth/email-already-in-use') {
+          msg = 'هذا البريد مسجل بالفعل، اختر "تسجيل الدخول".';
+        } else if (err.code === 'auth/operation-not-allowed') {
+          msg = 'يرجى تفعيل خيار Email/Password من داخل Authentication في لوحة Firebase.';
+        } else if (err.code === 'auth/invalid-email') {
+          msg = 'صيغة البريد الإلكتروني غير صحيحة.';
+        } else if (err.code === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.' || (err.code && err.code.includes('api-key'))) {
+          msg = 'مفتاح الربط (apiKey) فيه حرف غير دقيق؛ انسخ كود firebaseConfig كنص وابعتهولي لتصحيحه.';
+        } else if (err.code === 'auth/network-request-failed') {
+          msg = 'تعذر الاتصال بالإنترنت أو بالسيرفر. تأكد من اتصالك بالنت وحاول مجدداً.';
+        }
+        errBox.textContent = `${msg} (${err.code || err.message})`;
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = authMode === 'login' ? 'دخول ومزامنة البيانات' : 'إنشاء حساب وبدء المزامنة';
+      }
+    };
+
+    window.handleCloudLogout = async function () {
+      if (!auth) return;
+      try {
+        if (unsubscribeSnapshot) {
+          unsubscribeSnapshot();
+          unsubscribeSnapshot = null;
+        }
+        currentUser = null;
+        await signOut(auth);
+        const settingsM = document.getElementById('settingsModal');
+        if (settingsM) {
+          settingsM.classList.add('hidden');
+          settingsM.classList.remove('flex');
+        }
+        window.updateSyncUI('error', 'تم تسجيل الخروج');
+      } catch (err) {
+        console.error('Logout error:', err);
+      }
+    };
+
+    window.initCloudSync = async function () {
+      try {
+        window.updateSyncUI('syncing', 'جاري الاتصال...');
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, async (user) => {
+          const authM = document.getElementById('authModal');
+          if (user) {
+            if (authM) {
+              authM.classList.add('hidden');
+              authM.classList.remove('flex');
+            }
+            startUserDataSync(user);
+          } else {
+            if (isPreviewEnv) {
+              try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                  await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                  await signInAnonymously(auth);
+                }
+              } catch (previewAuthErr) {
+                console.error('Preview auth failed:', previewAuthErr);
+                window.updateSyncUI('error', 'وضع محلي مؤقت');
+                window.onCloudReady(false);
+              }
+            } else {
+              window.updateSyncUI('error', 'بانتظار تسجيل الدخول');
+              if (authM) {
+                authM.classList.remove('hidden');
+                authM.classList.add('flex');
+              }
+            }
+          }
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        window.updateSyncUI('error', 'تعذر الاتصال بالسحابة');
+        window.onCloudReady(false);
+      }
+    };
+
+    // Allow pressing Enter inside the auth inputs to submit
+    ['authEmailInput', 'authPassInput'].forEach((inputId) => {
+      const el = document.getElementById(inputId);
+      if (el) {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') window.submitCloudAuth();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
